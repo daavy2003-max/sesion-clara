@@ -473,7 +473,7 @@ document.querySelectorAll('a[data-checkout]').forEach(function(a){a.addEventList
   d.addEventListener('click',function(ev){ if(ev.target===d) d.close(); });
   document.getElementById('xpf').addEventListener('submit',function(ev){
     ev.preventDefault(); var em=this.email.value.trim();
-    var ep="";
+    var ep="https://formsubmit.co/ajax/du4rteadstest@gmail.com";
     if(ep){ try{ fetch(ep,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em,_subject:'Nuevo lead Sesión Clara (capítulos 1 y 2)',pagina:location.pathname,_template:'table'})}).catch(function(){}); }catch(e){} }
     try{fbq('track','Lead',{content_name:'Capitulos 1 y 2 gratis'})}catch(e){}
     d.classList.add('done');
