@@ -48,9 +48,9 @@ section{padding:96px 0}
 .ended .promo{display:none} .ended .top{top:0} .ended [data-promo]{display:none!important} [data-after]{display:none!important} .ended [data-after]{display:inline!important}
 @media(max-width:420px){.promo{font-size:13px;gap:6px} .promo .long,.promo .lg{display:none} .promo .sh{display:inline}}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Lora';font-weight:600;font-size:19px;color:var(--ink);text-decoration:none}
-.brand img{width:30px;height:30px}
-.top a.link{font-size:15px;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Lora';font-weight:600;font-size:27px;color:var(--ink);text-decoration:none;gap:12px}
+.brand img{width:44px;height:44px}
+.top a.link{font-size:15px;color:var(--terra7);text-decoration:none;font-weight:700;border:1.5px solid var(--terra7);border-radius:999px;padding:9px 20px;background:rgba(251,247,241,.7);transition:background .15s,color .15s} .top a.link:hover{background:var(--terra7);color:#fff}
 .hero{padding:130px 0 80px;background:linear-gradient(180deg,var(--paper),var(--cream))}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .hero h1{font-size:clamp(36px,4.6vw,58px);letter-spacing:-.01em;margin:18px 0 20px}
@@ -99,7 +99,12 @@ section{padding:96px 0}
 .zoom{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%}
 .sl img{width:100%;aspect-ratio:1/1.414;object-fit:cover;border-radius:6px;box-shadow:0 22px 40px -24px rgba(47,50,55,.55),0 1px 3px rgba(47,50,55,.12);transition:transform .2s}
 .zoom:hover img{transform:translateY(-3px)}
-.sl figcaption{font-size:14.5px;color:var(--muted);margin-top:14px;line-height:1.45}
+.sl figcaption{font-size:14px;color:var(--muted);margin-top:14px;line-height:1.45} .sl figcaption b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.flip{position:relative;display:block;aspect-ratio:1/1.414;border-radius:6px;overflow:hidden;box-shadow:0 22px 40px -24px rgba(47,50,55,.55),0 1px 3px rgba(47,50,55,.12)}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;transition:opacity .35s}
+.flip .fp{opacity:0;background:#fff;object-fit:contain}
+.zoom:hover .fp,.zoom:focus-visible .fp,.sl.show .fp{opacity:1} .zoom:hover .fc,.sl.show .fc{opacity:0}
+.fl{position:absolute;left:10px;bottom:10px;background:rgba(47,50,55,.78);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;transition:opacity .2s} .zoom:hover .fl,.sl.show .fl{opacity:0}
 .nav{position:absolute;top:calc(50% - 40px);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 10px 24px -14px rgba(47,50,55,.5);z-index:2}
 .nav.prev{left:-20px} .nav.next{right:-20px}
 .hint{text-align:center;font-size:14px;color:var(--muted);margin-top:6px}
@@ -224,6 +229,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .sticky b{font-family:'Lora';font-size:18px} .sticky span{font-size:12.5px;opacity:.8;display:block}
   .sticky a{background:var(--terra7);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;font-size:15px}
 }
+.kitfull{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px}
+.kitfull .kh{max-width:720px;margin-bottom:24px} .kitfull h3{font-size:24px;margin:10px 0 8px} .kitfull p{margin:0;color:var(--muted)}
+.kg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px} .kg figure{margin:0} .kg img{border-radius:6px;box-shadow:0 14px 26px -16px rgba(47,50,55,.5);aspect-ratio:1/1.414;object-fit:cover;width:100%} .kg figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
+.plans{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:stretch;margin-top:8px}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--terra7);box-shadow:0 30px 60px -34px rgba(154,79,52,.55)}
+.plan h3{font-size:23px;margin:8px 0 18px} .plan ul{margin:0 0 22px;padding-left:20px;flex:1} .plan li{margin-bottom:8px;font-size:15.5px}
+.pimg{display:flex;justify-content:center;margin:0 0 22px} .pimg img{aspect-ratio:1/1.414;object-fit:cover;height:auto!important;width:30%;border-radius:5px;box-shadow:0 14px 26px -14px rgba(47,50,55,.55);margin:0 -4%} .pimg img:nth-child(2){position:relative;z-index:2;transform:translateY(-8px) scale(1.08)}
+.ribbon{position:absolute;top:-14px;left:30px;background:var(--terra7);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.amount.sm{font-size:40px} .plan .btn{justify-content:center} .btn.ghost{background:transparent;color:var(--terra7);border:2px solid var(--terra7);box-shadow:none} .btn.ghost:hover{background:var(--terra7);color:#fff}
+.price .fee,.price .guar{max-width:760px;margin:20px auto 0;text-align:center;justify-content:center}
+@media(max-width:860px){.plans{grid-template-columns:1fr} .plan.best{order:-1} .kg{grid-template-columns:repeat(3,1fr)} .kitfull{padding:22px}}
 </style>
 </head>
 <body>
@@ -244,16 +261,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <div class="trust"><span><i></i>PDF para leer o imprimir</span><span><i></i>Acceso inmediato por correo</span><span><i></i>Garantía de 7 días</span></div>
     </div>
     <div class="hero-img">
-      <div class="stack"><img class="s2" src="cv-modulos.jpg" alt="Portada de los módulos"><img class="s3" src="cv-kit.jpg" alt="Portada del kit esencial"><img class="s1" src="cv-guia.jpg" alt="Portada de la guía Terapia de pareja" fetchpriority="high"></div>
+      <div class="stack"><img class="s2" src="cv-modulos.jpg" alt="Portada de los módulos"><img class="s3" src="ck-k2.jpg" alt="Portada del kit esencial"><img class="s1" src="cv-guia.jpg" alt="Portada de la guía Terapia de pareja" fetchpriority="high"></div>
       <div class="seal"><img src="logo.svg" alt="">Contenido revisado por una psicóloga clínica con enfoque sistémico</div>
     </div>
   </div>
 </section>
 
 <div class="facts"><div class="wrap">
-  <div><b>9</b><span>capítulos prácticos</span></div>
-  <div><b>8</b><span>fichas listas para usar</span></div>
-  <div><b>4</b><span>módulos para casos difíciles</span></div>
+  <div><b>+ de 150</b><span>páginas de material</span></div>
+  <div><b>+ de 50</b><span>fichas listas para usar</span></div>
+  <div><b>10</b><span>módulos temáticos</span></div>
   <div><b>4</b><span>bonos de regalo</span></div>
 </div></div>
 
@@ -278,29 +295,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="inside">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">Mira la guía por dentro</div>
-      <h2>Pensada para usar en el consultorio, no para quedar en la biblioteca</h2>
-      <p>Páginas reales del material. Cada capítulo trae el porqué, el paso a paso, ejemplos de frases, cuidados y una ficha para imprimir o usar en pantalla.</p>
+      <div class="eyebrow">Todo lo que recibes</div>
+      <h2>Cada material, por fuera y por dentro</h2>
+      <p>Estas son las portadas de lo que recibes. Pasa el mouse o toca cada una para ver una página real del material.</p>
     </div>
     <div class="car">
       <button type="button" class="nav prev" aria-label="Anterior">&#8249;</button>
       <div class="track" id="track">
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-sumario.jpg" aria-label="Ampliar: El sumario: 9 capítulos, cada uno con su ficha"><img src="pv-sumario.jpg" alt="El sumario: 9 capítulos, cada uno con su ficha" loading="lazy"></button><figcaption>El sumario: 9 capítulos, cada uno con su ficha</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-cap1.jpg" aria-label="Ampliar: Cada capítulo abre con una imagen y una idea clave"><img src="pv-cap1.jpg" alt="Cada capítulo abre con una imagen y una idea clave" loading="lazy"></button><figcaption>Cada capítulo abre con una imagen y una idea clave</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-ciclo.jpg" aria-label="Ampliar: Capítulo 4: el ciclo de la pareja en un diagrama"><img src="pv-ciclo.jpg" alt="Capítulo 4: el ciclo de la pareja en un diagrama" loading="lazy"></button><figcaption>Capítulo 4: el ciclo de la pareja en un diagrama</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-escalada.jpg" aria-label="Ampliar: Capítulo 7: cómo se ve una escalada y cómo bajarla"><img src="pv-escalada.jpg" alt="Capítulo 7: cómo se ve una escalada y cómo bajarla" loading="lazy"></button><figcaption>Capítulo 7: cómo se ve una escalada y cómo bajarla</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-guion.jpg" aria-label="Ampliar: Ficha: guion de la primera sesión, con tiempos"><img src="pv-guion.jpg" alt="Ficha: guion de la primera sesión, con tiempos" loading="lazy"></button><figcaption>Ficha: guion de la primera sesión, con tiempos</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-queja.jpg" aria-label="Ampliar: Capítulo 8: de la queja al pedido y al objetivo"><img src="pv-queja.jpg" alt="Capítulo 8: de la queja al pedido y al objetivo" loading="lazy"></button><figcaption>Capítulo 8: de la queja al pedido y al objetivo</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-cap5.jpg" aria-label="Ampliar: Capítulo 5: la historia que cada uno trae"><img src="pv-cap5.jpg" alt="Capítulo 5: la historia que cada uno trae" loading="lazy"></button><figcaption>Capítulo 5: la historia que cada uno trae</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-hijos.jpg" aria-label="Ampliar: Módulo: pareja con hijos"><img src="pv-hijos.jpg" alt="Módulo: pareja con hijos" loading="lazy"></button><figcaption>Módulo: pareja con hijos</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-genograma.jpg" aria-label="Ampliar: Bono 2: los símbolos del genograma"><img src="pv-genograma.jpg" alt="Bono 2: los símbolos del genograma" loading="lazy"></button><figcaption>Bono 2: los símbolos del genograma</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-termometro.jpg" aria-label="Ampliar: Regalo: termómetro de la ansiedad"><img src="pv-termometro.jpg" alt="Regalo: termómetro de la ansiedad" loading="lazy"></button><figcaption>Regalo: termómetro de la ansiedad</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-respira.jpg" aria-label="Ampliar: Regalo: respiración y anclaje"><img src="pv-respira.jpg" alt="Regalo: respiración y anclaje" loading="lazy"></button><figcaption>Regalo: respiración y anclaje</figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="pv-cartas.jpg" aria-label="Ampliar: Extra opcional: cartas de conversación"><img src="pv-cartas.jpg" alt="Extra opcional: cartas de conversación" loading="lazy"></button><figcaption>Extra opcional: cartas de conversación</figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pv-ciclo.jpg" aria-label="Ver por dentro: Guía · Terapia de pareja"><span class="flip"><img class="fc" src="cv-guia.jpg" alt="Portada: Guía · Terapia de pareja" loading="lazy"><img class="fp" src="pv-ciclo.jpg" alt="Capítulo 4: el ciclo de la pareja en un diagrama" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Guía · Terapia de pareja</b><span>Capítulo 4: el ciclo de la pareja en un diagrama</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pg-mod.jpg" aria-label="Ver por dentro: 4 módulos para casos difíciles"><span class="flip"><img class="fc" src="cv-modulos.jpg" alt="Portada: 4 módulos para casos difíciles" loading="lazy"><img class="fp" src="pg-mod.jpg" alt="Módulo 1: infidelidad" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>4 módulos para casos difíciles</b><span>Módulo 1: infidelidad</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pv-guion.jpg" aria-label="Ver por dentro: Bono 1 · Guion de primera sesión"><span class="flip"><img class="fc" src="cv-b1.jpg" alt="Portada: Bono 1 · Guion de primera sesión" loading="lazy"><img class="fp" src="pv-guion.jpg" alt="Guion de la primera sesión, con tiempos" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Bono 1 · Guion de primera sesión</b><span>Guion de la primera sesión, con tiempos</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pv-genograma.jpg" aria-label="Ver por dentro: Bono 2 · Genograma de pareja"><span class="flip"><img class="fc" src="cv-b2.jpg" alt="Portada: Bono 2 · Genograma de pareja" loading="lazy"><img class="fp" src="pv-genograma.jpg" alt="Los símbolos del genograma" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Bono 2 · Genograma de pareja</b><span>Los símbolos del genograma</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pg-b3.jpg" aria-label="Ver por dentro: Bono 3 · Banco de preguntas"><span class="flip"><img class="fc" src="cv-b3.jpg" alt="Portada: Bono 3 · Banco de preguntas" loading="lazy"><img class="fp" src="pg-b3.jpg" alt="Preguntas por momento de la sesión" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Bono 3 · Banco de preguntas</b><span>Preguntas por momento de la sesión</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pg-b4.jpg" aria-label="Ver por dentro: Bono 4 · Tareas entre sesiones"><span class="flip"><img class="fc" src="cv-b4.jpg" alt="Portada: Bono 4 · Tareas entre sesiones" loading="lazy"><img class="fp" src="pg-b4.jpg" alt="Tareas para practicar en casa" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Bono 4 · Tareas entre sesiones</b><span>Tareas para practicar en casa</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pg-k1.jpg" aria-label="Ver por dentro: Kit esencial · Ansiedad"><span class="flip"><img class="fc" src="ck-k1.jpg" alt="Portada: Kit esencial · Ansiedad" loading="lazy"><img class="fp" src="pg-k1.jpg" alt="Ficha: mi termómetro de la ansiedad" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Kit esencial · Ansiedad</b><span>Ficha: mi termómetro de la ansiedad</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pg-k2.jpg" aria-label="Ver por dentro: Kit esencial · Estado de ánimo"><span class="flip"><img class="fc" src="ck-k2.jpg" alt="Portada: Kit esencial · Estado de ánimo" loading="lazy"><img class="fp" src="pg-k2.jpg" alt="Ficha: qué le pasa al ánimo" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Kit esencial · Estado de ánimo</b><span>Ficha: qué le pasa al ánimo</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pg-k3.jpg" aria-label="Ver por dentro: Kit esencial · Regulación emocional"><span class="flip"><img class="fc" src="ck-k3.jpg" alt="Portada: Kit esencial · Regulación emocional" loading="lazy"><img class="fp" src="pg-k3.jpg" alt="Ficha: la onda emocional" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Kit esencial · Regulación emocional</b><span>Ficha: la onda emocional</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pg-k4.jpg" aria-label="Ver por dentro: Kit esencial · Autoestima"><span class="flip"><img class="fc" src="ck-k4.jpg" alt="Portada: Kit esencial · Autoestima" loading="lazy"><img class="fp" src="pg-k4.jpg" alt="Ficha: cómo me hablo por dentro" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Kit esencial · Autoestima</b><span>Ficha: cómo me hablo por dentro</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pg-k5.jpg" aria-label="Ver por dentro: Kit esencial · Estrés y burnout"><span class="flip"><img class="fc" src="ck-k5.jpg" alt="Portada: Kit esencial · Estrés y burnout" loading="lazy"><img class="fp" src="pg-k5.jpg" alt="Ficha: lo que me gasta y lo que me recarga" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Kit esencial · Estrés y burnout</b><span>Ficha: lo que me gasta y lo que me recarga</span></figcaption></figure>
+        <figure class="sl"><button type="button" class="zoom" data-src="pg-k6.jpg" aria-label="Ver por dentro: Kit esencial · Primera sesión"><span class="flip"><img class="fc" src="ck-k6.jpg" alt="Portada: Kit esencial · Primera sesión" loading="lazy"><img class="fp" src="pg-k6.jpg" alt="Ficha: guion de la primera sesión" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Kit esencial · Primera sesión</b><span>Ficha: guion de la primera sesión</span></figcaption></figure>
       </div>
       <button type="button" class="nav next" aria-label="Siguiente">&#8250;</button>
     </div>
-    <p class="hint">Desliza para ver más · Toca una página para ampliarla</p>
+    <p class="hint">Pasa el mouse (o toca) una portada para ver una página real · Haz clic para ampliarla</p>
   </div>
 </section>
 
@@ -367,7 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <p class="cap-f"><span>Ficha</span>Checklist de derivación y carta de cierre</p>
       </article>
     </div>
-    <div class="ctaline"><a class="btn" href="https://pay.cakto.com.br/zhponco" data-checkout>Quiero la guía <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><small><span data-promo>US$ 12,90 hasta el 31/12 · </span>Incluye módulos, bonos y el kit de regalo</small></div>
+    <div class="ctaline"><a class="btn" href="https://pay.cakto.com.br/zhponco" data-checkout>Quiero la guía <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><small><span data-promo>US$ 12,90 hasta el 31/12 · </span>Incluye módulos, bonos y el Kit esencial completo</small></div>
   </div>
 </section>
 
@@ -400,8 +417,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
       <article class="bon"><div class="cv"><img src="cv-b3.jpg" alt="Portada: Banco de preguntas circulares" loading="lazy"></div><div><div class="bt"><span class="tag">Bono 3</span><span class="val">Incluido</span></div><h3>Banco de preguntas circulares</h3><p>Preguntas organizadas por momento de la sesión, para abrir sin acusar.</p></div></article>
       <article class="bon"><div class="cv"><img src="cv-b4.jpg" alt="Portada: Tareas entre sesiones" loading="lazy"></div><div><div class="bt"><span class="tag">Bono 4</span><span class="val">Incluido</span></div><h3>Tareas entre sesiones</h3><p>10 tareas sencillas para que la pareja practique en casa lo trabajado en la sesión.</p></div></article>
     </div>
-    <div class="exc kitc"><div class="cv"><img src="cv-kit.jpg" alt="Portada: Kit esencial para tu consultorio" loading="lazy"></div><div><span class="tag">Regalo extra · incluido</span><h3>Kit esencial · Módulo Ansiedad</h3><p>8 fichas para cualquier paciente: registro, termómetro, respiración y anclaje, escalera de pequeños pasos, plan para momentos difíciles y más. Cada una con indicaciones para ti.</p></div></div>
-  </div>
+    <div class="kitfull">
+      <div class="kh"><span class="tag">Incluido en la opción completa</span><h3>Kit esencial para tu consultorio · 6 módulos, 48 fichas</h3><p>Fichas para cualquier paciente de terapia individual, organizadas por tema y con indicaciones para ti en cada una.</p></div>
+      <div class="kg"><figure><img src="ck-k1.jpg" alt="Portada: Ansiedad" loading="lazy"><figcaption>Ansiedad</figcaption></figure><figure><img src="ck-k2.jpg" alt="Portada: Estado de ánimo" loading="lazy"><figcaption>Estado de ánimo</figcaption></figure><figure><img src="ck-k3.jpg" alt="Portada: Regulación emocional" loading="lazy"><figcaption>Regulación emocional</figcaption></figure><figure><img src="ck-k4.jpg" alt="Portada: Autoestima y autocompasión" loading="lazy"><figcaption>Autoestima y autocompasión</figcaption></figure><figure><img src="ck-k5.jpg" alt="Portada: Estrés y burnout" loading="lazy"><figcaption>Estrés y burnout</figcaption></figure><figure><img src="ck-k6.jpg" alt="Portada: Primera sesión y encuadre" loading="lazy"><figcaption>Primera sesión y encuadre</figcaption></figure></div>
+    </div>  </div>
 </section>
 
 <section class="opt">
@@ -434,25 +453,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 <section class="price" id="precio">
   <div class="wrap">
-    <div class="pcard">
-      <div class="pi"><div class="stack"><img class="s2" src="cv-b1.jpg" alt="" loading="lazy"><img class="s3" src="cv-kit.jpg" alt="" loading="lazy"><img class="s1" src="cv-guia.jpg" alt="Portada de la guía" loading="lazy"></div></div>
-      <div class="pb">
-        <div class="eyebrow">Sesión Clara · Vol. 1</div>
-        <h2>Terapia de pareja: guía práctica para conducir la sesión</h2>
+    <div class="head"><div class="eyebrow">Elige tu opción</div><h2>Dos formas de empezar</h2><p>Las dos te llegan al instante por correo y tienen 7 días de garantía.</p></div>
+    <div class="plans">
+      <div class="plan">
+        <div class="eyebrow">Para cualquier paciente</div>
+        <h3>Kit esencial para tu consultorio</h3>
+        <div class="pimg"><img src="ck-k2.jpg" alt="" loading="lazy"><img src="ck-k1.jpg" alt="" loading="lazy"><img src="ck-k3.jpg" alt="" loading="lazy"></div>
         <ul>
-          <li>Guía en PDF: 9 capítulos con 8 fichas listas para usar</li>
+          <li>6 módulos: ansiedad, ánimo, emociones, autoestima, estrés y primera sesión</li>
+          <li>48 fichas con indicaciones para ti</li>
+          <li>PDF para imprimir o usar en pantalla</li>
+        </ul>
+        <div class="amount sm">US$ 7,90<small>Pago único</small></div>
+        <a class="btn ghost" href="https://pay.cakto.com.br/oxyjema" data-checkout>Quiero solo el kit</a>
+      </div>
+      <div class="plan best">
+        <span class="ribbon">Opción completa</span>
+        <div class="eyebrow">Sesión Clara · Vol. 1 + Kit esencial</div>
+        <h3>Terapia de pareja + Kit esencial completo</h3>
+        <div class="pimg"><img src="cv-modulos.jpg" alt="" loading="lazy"><img src="cv-guia.jpg" alt="" loading="lazy"><img src="ck-k2.jpg" alt="" loading="lazy"></div>
+        <ul>
+          <li>Guía de terapia de pareja: 9 capítulos con 8 fichas</li>
           <li>4 módulos: infidelidad, pareja con hijos, separación y parejas que no quieren estar ahí</li>
-          <li>4 bonos: guion de primera sesión, genograma, banco de preguntas circulares y tareas entre sesiones</li>
-          <li>De regalo: Kit esencial · Módulo Ansiedad (8 fichas)</li>
-          <li>Acceso inmediato por correo</li>
+          <li>4 bonos: guion de primera sesión, genograma, preguntas circulares y tareas</li>
+          <li><b>Todo el Kit esencial:</b> 6 módulos y 48 fichas</li>
+          <li>Más de 150 páginas en total</li>
         </ul>
         <div class="old" data-promo>Precio normal <s>US$ 24,90</s> · lanzamiento hasta el 31 de diciembre</div><div class="amount"><span data-promo>US$ 12,90</span><span data-after>US$ 24,90</span><small><span data-promo>Precio de lanzamiento. </span>Pago único.</small></div>
         <div class="local" id="local" data-promo></div>
-        <a class="btn" href="https://pay.cakto.com.br/zhponco" data-checkout>Quiero la guía</a>
-        <div class="fee">Al pagar, la plataforma suma una pequeña tarifa de servicio. Ves el total exacto antes de confirmar.</div>
-        <div class="guar"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="#7f9c88" stroke-width="2.5"/><path d="M13 20.5l5 5 9-10" stroke="#7f9c88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Garantía de 7 días.</b> Si no te sirve, pides el reembolso, sin preguntas.</span></div>
+        <a class="btn" href="https://pay.cakto.com.br/zhponco" data-checkout>Quiero la opción completa</a>
       </div>
     </div>
+    <div class="fee">Al pagar, la plataforma suma una pequeña tarifa de servicio. Ves el total exacto antes de confirmar.</div>
+    <div class="guar"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="#7f9c88" stroke-width="2.5"/><path d="M13 20.5l5 5 9-10" stroke="#7f9c88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Garantía de 7 días.</b> Si no te sirve, pides el reembolso, sin preguntas.</span></div>
   </div>
 </section>
 
@@ -481,7 +514,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="final">
   <div class="wrap">
     <h2>Que la pareja se sienta segura desde la primera sesión. Y tú también.</h2>
-    <p>La guía completa, 4 módulos y 4 bonos por <span data-promo>US$ 12,90 (precio normal US$ 24,90, hasta el 31 de diciembre)</span><span data-after>US$ 24,90</span>, con 7 días de garantía.</p>
+    <p>La guía, 4 módulos, 4 bonos y el Kit esencial completo por <span data-promo>US$ 12,90 (precio normal US$ 24,90, hasta el 31 de diciembre)</span><span data-after>US$ 24,90</span>, con 7 días de garantía.</p>
     <a class="btn" href="https://pay.cakto.com.br/zhponco" data-checkout>Quiero la guía</a>
   </div>
 </section>
@@ -507,7 +540,10 @@ if(t())setInterval(t,1000);})();
 document.querySelector('.nav.prev').onclick=function(){t.scrollBy({left:-step()*2,behavior:'smooth'})};
 document.querySelector('.nav.next').onclick=function(){t.scrollBy({left:step()*2,behavior:'smooth'})};
 var lb=document.getElementById('lb'),li=lb.querySelector('img');
-document.querySelectorAll('.zoom').forEach(function(b){b.onclick=function(){li.src=b.dataset.src;li.alt=b.querySelector('img').alt;if(lb.showModal)lb.showModal();}});
+var touch=matchMedia('(hover:none)').matches;
+document.querySelectorAll('.zoom').forEach(function(b){b.onclick=function(){var f=b.closest('.sl');if(touch&&!f.classList.contains('show')){document.querySelectorAll('.sl.show').forEach(function(x){x.classList.remove('show')});f.classList.add('show');return}li.src=b.dataset.src;li.alt=b.querySelector('.fp').alt;if(lb.showModal)lb.showModal();}});
+var paused=false;t.addEventListener('mouseenter',function(){paused=true});t.addEventListener('mouseleave',function(){paused=false});t.addEventListener('touchstart',function(){paused=true;clearTimeout(t._r);t._r=setTimeout(function(){paused=false},6000)},{passive:true});
+setInterval(function(){if(paused||document.hidden)return;var r=t.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(t.scrollLeft+t.clientWidth>=t.scrollWidth-5)t.scrollTo({left:0,behavior:'smooth'});else t.scrollBy({left:step(),behavior:'smooth'})},3000);
 lb.querySelector('button').onclick=function(){lb.close()};lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});})();
 // preço aproximado na moeda local (valores lidos no checkout da Cakto em 15/12/2026: produto + tarifa de serviço, pagamento à vista)
 (function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
