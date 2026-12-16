@@ -563,5 +563,60 @@ document.querySelectorAll('[data-checkout]').forEach(function(a){a.addEventListe
 (function(){var q=location.search.slice(1);if(!q)return;document.querySelectorAll('[data-checkout]').forEach(function(a){
 if(a.getAttribute('href').indexOf('http')===0)a.href+=(a.href.indexOf('?')>-1?'&':'?')+q;});})();
 </script>
+
+<!-- XP --><style>
+#xp{border:0;padding:0;border-radius:22px;max-width:min(92vw,520px);background:var(--cream);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+#xp::backdrop{background:rgba(30,28,30,.7)}
+#xp .xin{padding:30px 30px 26px;text-align:center}
+#xp img{width:120px;margin:0 auto 14px;border-radius:4px;box-shadow:0 16px 30px -16px rgba(47,50,55,.6)}
+#xp h2{font-size:26px;margin:6px 0 10px}#xp p{color:var(--muted);margin:0 0 16px;font-size:15.5px}
+#xp form{display:flex;flex-direction:column;gap:10px}
+#xp input{font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;text-align:center}
+#xp .btn{justify-content:center;width:100%;border:0;cursor:pointer;font-family:inherit}
+#xp small{display:block;color:var(--muted);font-size:12.5px;margin-top:12px;line-height:1.45}
+#xp .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;color:var(--muted);cursor:pointer}
+#xp .ok{display:none}#xp.done .ok{display:block}#xp.done form{display:none}
+</style>
+<dialog id="xp" aria-labelledby="xpt">
+  <button class="x" type="button" aria-label="Cerrar" onclick="this.closest('dialog').close()">&times;</button>
+  <div class="xin">
+    <img src="cv-guia.jpg" alt="Portada de la guía Terapia de pareja">
+    <div class="eyebrow">De regalo, antes de irte</div>
+    <h2 id="xpt">Llévate gratis los capítulos 1 y 2</h2>
+    <p>Recibir a dos y crear un espacio seguro, y qué cambia al pasar de la terapia individual a la de pareja. En PDF, para leer hoy.</p>
+    <form id="xpf">
+      <input type="email" name="email" required placeholder="Tu correo electrónico" autocomplete="email" aria-label="Tu correo electrónico">
+      <button class="btn" type="submit">Quiero los capítulos gratis</button>
+    </form>
+    <div class="ok">
+      <p><b>¡Listo!</b> Aquí tienes tus capítulos.</p>
+      <a class="btn" href="regalo/sesion-clara-capitulos-1-y-2.pdf" target="_blank" rel="noopener" download>Descargar los capítulos 1 y 2</a>
+    </div>
+    <small>Usaremos tu correo solo para enviarte novedades de Sesión Clara. Puedes pedir la baja cuando quieras.</small>
+  </div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('xp'); if(!d||!d.showModal) return;
+  var K='sc_xp_seen', shown=false;
+  function seen(){try{return sessionStorage.getItem(K)}catch(e){return shown}}
+  function mark(){shown=true;try{sessionStorage.setItem(K,'1')}catch(e){}}
+  var t0=Date.now();
+  function open(){ if(shown||seen()||Date.now()-t0<8000) return; if(document.querySelector('dialog[open]')) return; mark(); d.showModal(); try{fbq('trackCustom','ExitPopupView')}catch(e){} }
+  document.addEventListener('mouseout',function(ev){ if(!ev.relatedTarget && ev.clientY<=0) open(); });
+  var maxY=0,lastY=0,lastT=0;
+  window.addEventListener('scroll',function(){ var y=window.scrollY,h=document.body.scrollHeight-innerHeight; if(y>maxY)maxY=y; var now=Date.now();
+    if(innerWidth<880 && maxY>h*0.4 && lastY-y>140 && now-lastT<300) open(); lastY=y; lastT=now; },{passive:true});
+  d.addEventListener('click',function(ev){ if(ev.target===d) d.close(); });
+  document.getElementById('xpf').addEventListener('submit',function(ev){
+    ev.preventDefault(); var em=this.email.value.trim();
+    var ep="https://formsubmit.co/ajax/du4rteadstest@gmail.com";
+    if(ep){ try{ fetch(ep,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em,_subject:'Nuevo lead Sesión Clara (capítulos 1 y 2)',pagina:location.pathname,_template:'table'})}).catch(function(){}); }catch(e){} }
+    try{fbq('track','Lead',{content_name:'Capitulos 1 y 2 gratis'})}catch(e){}
+    d.classList.add('done');
+  });
+})();
+</script>
+<!-- /XP -->
 </body>
 </html>
