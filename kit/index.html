@@ -225,9 +225,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .sticky b{font-family:'Lora';font-size:18px} .sticky span{font-size:12.5px;opacity:.8;display:block}
   .sticky a{background:var(--terra7);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;font-size:15px}
 }
+.pill-dl{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sage5);color:var(--sage7);background:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill-dl svg{width:15px;height:15px}
+.hero h1.big{font-size:clamp(40px,5.4vw,66px);font-weight:700;line-height:1.04;letter-spacing:-.015em}
+.hero h1.big .num{color:var(--ink)} .hero h1.big em{font-style:normal;color:var(--sage7)}
+.mrows{display:grid;gap:64px}
+.mrow{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.mrow:nth-child(even) .mimg{order:2}
+.mimg img{width:100%;border-radius:20px;box-shadow:0 30px 60px -34px rgba(47,50,55,.55)}
+.mtag{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.mtag .no{background:var(--sage7);color:#fff;font-weight:700;border-radius:10px;padding:6px 11px;font-size:15px}
+.mtag .cnt{background:var(--sage1);color:var(--sage7);font-weight:700;border-radius:999px;padding:5px 13px;font-size:13.5px}
+.mrow h3{font-size:clamp(26px,3vw,34px);margin:0 0 8px}
+.mrow h3:after{content:'';display:block;width:56px;height:3px;background:var(--sage5);margin-top:12px;border-radius:2px}
+.mrow p{color:var(--muted);margin:0 0 16px;font-size:16.5px}
+.mrow ul{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.mrow li{display:flex;gap:9px;font-size:15px;line-height:1.35}
+.mrow li:before{content:'';flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234f6b5a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E")}
+.mrow .more{display:inline-block;background:var(--sage1);color:var(--sage7);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700}
+@media(max-width:860px){.mrow{grid-template-columns:1fr;gap:22px} .mrow:nth-child(even) .mimg{order:0} .mrow ul{grid-template-columns:1fr} .mrows{gap:46px}}
 .kitfull{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px}
 .kitfull .kh{max-width:720px;margin-bottom:24px} .kitfull h3{font-size:24px;margin:10px 0 8px} .kitfull p{margin:0;color:var(--muted)}
-.kg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px} .kg figure{margin:0} .kg img{border-radius:6px;box-shadow:0 14px 26px -16px rgba(47,50,55,.5);aspect-ratio:1/1.414;object-fit:cover;width:100%} .kg figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px} .kg figure{margin:0} .kg img{border-radius:6px;box-shadow:0 14px 26px -16px rgba(47,50,55,.5);aspect-ratio:1/1.414;object-fit:cover;width:100%} .kg figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
 .plans{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:stretch;margin-top:8px}
 .plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;display:flex;flex-direction:column}
 .plan.best{border:2px solid var(--terra7);box-shadow:0 30px 60px -34px rgba(154,79,52,.55)}
@@ -236,7 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .ribbon{position:absolute;top:-14px;left:30px;background:var(--terra7);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
 .amount.sm{font-size:40px} .plan .btn{justify-content:center} .btn.ghost{background:transparent;color:var(--terra7);border:2px solid var(--terra7);box-shadow:none} .btn.ghost:hover{background:var(--terra7);color:#fff}
 .price .fee,.price .guar{max-width:760px;margin:20px auto 0;text-align:center;justify-content:center}
-@media(max-width:860px){.plans{grid-template-columns:1fr} .plan.best{order:-1} .kg{grid-template-columns:repeat(3,1fr)} .kitfull{padding:22px}}
+@media(max-width:860px){.plans{grid-template-columns:1fr} .plan.best{order:-1} .kg{grid-template-columns:1fr 1fr} .kitfull{padding:22px}}
 
 .mk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .mkc{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:120px 1fr}
@@ -290,8 +309,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Kit esencial para tu consultorio</div>
-      <h1>48 fichas listas para usar <em>con tus pacientes de terapia individual</em></h1>
+      <div class="pill-dl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Descarga digital inmediata</div>
+      <h1 class="big"><span class="num">48 fichas clínicas</span> listas para usar <em>con tus pacientes de terapia individual</em></h1>
       <p class="sub">Seis módulos por tema, con indicaciones para ti en cada ficha. Para entregar en sesión, indicar como tarea o usar en pantalla en la consulta en línea.</p>
       <a class="btn" href="https://pay.cakto.com.br/oxyjema" data-checkout>Quiero el kit · US$ 7,90 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       <div class="trust"><span><i></i>6 PDF para leer o imprimir</span><span><i></i>Acceso inmediato por correo</span><span><i></i>Garantía de 7 días</span></div>
@@ -343,16 +362,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Los 6 módulos</div>
-      <h2>Las 48 fichas, una por una</h2>
+      <h2>Seis temas de la consulta individual, 8 fichas en cada uno</h2>
       <p>Cada ficha tiene un objetivo, el paso a paso para el paciente y una nota breve para ti sobre cómo presentarla.</p>
     </div>
-    <div class="mk">
-      <article class="mkc"><div class="cv"><img src="../ck-k1.jpg" alt="Portada: Ansiedad" loading="lazy"></div><div><span class="tag">Módulo 1</span><h3>Ansiedad</h3><ol><li>Qué es la ansiedad</li><li>Registro de momentos de ansiedad</li><li>Mi termómetro de la ansiedad</li><li>Volver al presente: respiración y anclaje</li><li>Pensamientos que asustan: registro y otra mirada</li><li>Mi escalera de pequeños pasos</li><li>Mi plan para los momentos difíciles</li><li>El tiempo de preocupación</li></ol></div></article>
-      <article class="mkc"><div class="cv"><img src="../ck-k2.jpg" alt="Portada: Estado de ánimo" loading="lazy"></div><div><span class="tag">Módulo 2</span><h3>Estado de ánimo</h3><ol><li>Qué le pasa al ánimo</li><li>Registro diario de mi ánimo</li><li>Cosas que me hacían (o me hacen) bien</li><li>Mi semana en pequeños pasos</li><li>Pensamientos que pesan</li><li>Mi red de apoyo</li><li>Sueño y rutina</li><li>Mi plan de cuidado</li></ol></div></article>
-      <article class="mkc"><div class="cv"><img src="../ck-k3.jpg" alt="Portada: Regulación emocional" loading="lazy"></div><div><span class="tag">Módulo 3</span><h3>Regulación emocional</h3><ol><li>Para qué sirven las emociones</li><li>Ponerle nombre a lo que siento</li><li>La onda emocional</li><li>Pausa antes de reaccionar</li><li>Registro de emociones intensas</li><li>Validar lo que siento</li><li>Mi caja de herramientas de calma</li><li>Plan para emociones muy intensas</li></ol></div></article>
-      <article class="mkc"><div class="cv"><img src="../ck-k4.jpg" alt="Portada: Autoestima y autocompasión" loading="lazy"></div><div><span class="tag">Módulo 4</span><h3>Autoestima y autocompasión</h3><ol><li>Cómo me hablo por dentro</li><li>Registro de mi voz crítica</li><li>Logros que suelo olvidar</li><li>Lo que es importante para mí</li><li>Una carta compasiva para mí</li><li>Poner límites y decir que no</li><li>Mis fortalezas</li><li>Mi diario de gentileza</li></ol></div></article>
-      <article class="mkc"><div class="cv"><img src="../ck-k5.jpg" alt="Portada: Estrés y burnout" loading="lazy"></div><div><span class="tag">Módulo 5</span><h3>Estrés y burnout</h3><ol><li>Señales de estrés</li><li>Mi mapa de cargas</li><li>Lo que me gasta y lo que me recarga</li><li>Mis prioridades de la semana</li><li>Pausas en mi día</li><li>Límites en el trabajo</li><li>Desconectar al terminar el día</li><li>Mi plan de recuperación</li></ol></div></article>
-      <article class="mkc"><div class="cv"><img src="../ck-k6.jpg" alt="Portada: Primera sesión y encuadre" loading="lazy"></div><div><span class="tag">Módulo 6</span><h3>Primera sesión y encuadre</h3><ol><li>Guion de la primera sesión</li><li>Ficha de anamnesis</li><li>Consentimiento informado (modelo)</li><li>Acuerdo de trabajo</li><li>Objetivos terapéuticos</li><li>Registro de evolución por sesión</li><li>Revisión del proceso</li><li>Cierre del proceso</li></ol></div></article>
+    <div class="mrows">
+      <div class="mrow"><div class="mimg"><img src="../mk1.jpg" alt="Módulo 1: Ansiedad, portada en tablet y una ficha impresa" loading="lazy"></div><div>
+        <div class="mtag"><span class="no">01</span><span class="cnt">8 fichas</span></div>
+        <h3>Ansiedad</h3><p>Para explicar qué es la ansiedad, registrarla, medir su intensidad y practicar en sesión cómo bajarla y enfrentar, de a poco, lo que se evita.</p>
+        <ul><li>Qué es la ansiedad</li><li>Registro de momentos de ansiedad</li><li>Mi termómetro de la ansiedad</li><li>Volver al presente: respiración y anclaje</li></ul><span class="more">+ 4 fichas más</span></div></div>
+      <div class="mrow"><div class="mimg"><img src="../mk2.jpg" alt="Módulo 2: Estado de ánimo, portada en tablet y una ficha impresa" loading="lazy"></div><div>
+        <div class="mtag"><span class="no">02</span><span class="cnt">8 fichas</span></div>
+        <h3>Estado de ánimo</h3><p>Para entender el ánimo bajo, registrarlo día a día y planificar pequeños pasos que ayudan a recuperar actividad, descanso y red de apoyo.</p>
+        <ul><li>Qué le pasa al ánimo</li><li>Registro diario de mi ánimo</li><li>Cosas que me hacían (o me hacen) bien</li><li>Mi semana en pequeños pasos</li></ul><span class="more">+ 4 fichas más</span></div></div>
+      <div class="mrow"><div class="mimg"><img src="../mk3.jpg" alt="Módulo 3: Regulación emocional, portada en tablet y una ficha impresa" loading="lazy"></div><div>
+        <div class="mtag"><span class="no">03</span><span class="cnt">8 fichas</span></div>
+        <h3>Regulación emocional</h3><p>Para ponerle nombre a lo que se siente, entender cómo sube y baja una emoción y armar herramientas para los momentos más intensos.</p>
+        <ul><li>Para qué sirven las emociones</li><li>Ponerle nombre a lo que siento</li><li>La onda emocional</li><li>Pausa antes de reaccionar</li></ul><span class="more">+ 4 fichas más</span></div></div>
+      <div class="mrow"><div class="mimg"><img src="../mk4.jpg" alt="Módulo 4: Autoestima y autocompasión, portada en tablet y una ficha impresa" loading="lazy"></div><div>
+        <div class="mtag"><span class="no">04</span><span class="cnt">8 fichas</span></div>
+        <h3>Autoestima y autocompasión</h3><p>Para observar la voz crítica, recordar logros y fortalezas y practicar una forma más amable de hablarse y de poner límites.</p>
+        <ul><li>Cómo me hablo por dentro</li><li>Registro de mi voz crítica</li><li>Logros que suelo olvidar</li><li>Lo que es importante para mí</li></ul><span class="more">+ 4 fichas más</span></div></div>
+      <div class="mrow"><div class="mimg"><img src="../mk5.jpg" alt="Módulo 5: Estrés y burnout, portada en tablet y una ficha impresa" loading="lazy"></div><div>
+        <div class="mtag"><span class="no">05</span><span class="cnt">8 fichas</span></div>
+        <h3>Estrés y burnout</h3><p>Para reconocer las señales de estrés, ver qué carga y qué recarga, ordenar prioridades y desconectar al terminar el día.</p>
+        <ul><li>Señales de estrés</li><li>Mi mapa de cargas</li><li>Lo que me gasta y lo que me recarga</li><li>Mis prioridades de la semana</li></ul><span class="more">+ 4 fichas más</span></div></div>
+      <div class="mrow"><div class="mimg"><img src="../mk6.jpg" alt="Módulo 6: Primera sesión y encuadre, portada en tablet y una ficha impresa" loading="lazy"></div><div>
+        <div class="mtag"><span class="no">06</span><span class="cnt">8 fichas</span></div>
+        <h3>Primera sesión y encuadre</h3><p>Para ordenar el inicio y el seguimiento del proceso: guion de primera sesión, anamnesis, consentimiento, objetivos y cierre.</p>
+        <ul><li>Guion de la primera sesión</li><li>Ficha de anamnesis</li><li>Consentimiento informado (modelo)</li><li>Acuerdo de trabajo</li></ul><span class="more">+ 4 fichas más</span></div></div>
     </div>
   </div>
 </section>
