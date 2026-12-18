@@ -558,7 +558,7 @@ var el=document.getElementById('local');if(c&&M[c]){el.textContent='En tu país:
 function f(){var y=window.scrollY,r=p.getBoundingClientRect();s.classList.toggle('on',y>600&&!(r.top<innerHeight&&r.bottom>0))}
 addEventListener('scroll',f,{passive:true});f();})();
 // evento de clique para o checkout (o pixel da Cakto registra InitiateCheckout e Purchase)
-document.querySelectorAll('[data-checkout]').forEach(function(a){a.addEventListener('click',function(){try{fbq('trackCustom','ClickCheckout')}catch(e){}})});
+document.querySelectorAll('[data-checkout]').forEach(function(a){a.addEventListener('click',function(){try{var k=/oxyjema/.test(a.href);fbq('track','InitiateCheckout',{value:k?7.90:12.90,currency:'USD',content_name:k?'Kit esencial':'Sesion Clara Completo'})}catch(e){}})});
 // repassa as UTMs da URL para o link do checkout
 (function(){var q=location.search.slice(1);if(!q)return;document.querySelectorAll('[data-checkout]').forEach(function(a){
 if(a.getAttribute('href').indexOf('http')===0)a.href+=(a.href.indexOf('?')>-1?'&':'?')+q;});})();
