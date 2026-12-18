@@ -229,9 +229,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .sticky b{font-family:'Lora';font-size:18px} .sticky span{font-size:12.5px;opacity:.8;display:block}
   .sticky a{background:var(--terra7);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;font-size:15px}
 }
+.pill-dl{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sage5);color:var(--sage7);background:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill-dl svg{width:15px;height:15px}
+.hero h1.big{font-size:clamp(40px,5.4vw,66px);font-weight:700;line-height:1.04;letter-spacing:-.015em}
+.hero h1.big .num{color:var(--ink)} .hero h1.big em{font-style:normal;color:var(--sage7)}
+.mrows{display:grid;gap:64px}
+.mrow{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.mrow:nth-child(even) .mimg{order:2}
+.mimg img{width:100%;border-radius:20px;box-shadow:0 30px 60px -34px rgba(47,50,55,.55)}
+.mtag{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.mtag .no{background:var(--sage7);color:#fff;font-weight:700;border-radius:10px;padding:6px 11px;font-size:15px}
+.mtag .cnt{background:var(--sage1);color:var(--sage7);font-weight:700;border-radius:999px;padding:5px 13px;font-size:13.5px}
+.mrow h3{font-size:clamp(26px,3vw,34px);margin:0 0 8px}
+.mrow h3:after{content:'';display:block;width:56px;height:3px;background:var(--sage5);margin-top:12px;border-radius:2px}
+.mrow p{color:var(--muted);margin:0 0 16px;font-size:16.5px}
+.mrow ul{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.mrow li{display:flex;gap:9px;font-size:15px;line-height:1.35}
+.mrow li:before{content:'';flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234f6b5a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E")}
+.mrow .more{display:inline-block;background:var(--sage1);color:var(--sage7);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700}
+@media(max-width:860px){.mrow{grid-template-columns:1fr;gap:22px} .mrow:nth-child(even) .mimg{order:0} .mrow ul{grid-template-columns:1fr} .mrows{gap:46px}}
 .kitfull{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px}
 .kitfull .kh{max-width:720px;margin-bottom:24px} .kitfull h3{font-size:24px;margin:10px 0 8px} .kitfull p{margin:0;color:var(--muted)}
-.kg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px} .kg figure{margin:0} .kg img{border-radius:6px;box-shadow:0 14px 26px -16px rgba(47,50,55,.5);aspect-ratio:1/1.414;object-fit:cover;width:100%} .kg figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px} .kg figure{margin:0} .kg img{border-radius:6px;box-shadow:0 14px 26px -16px rgba(47,50,55,.5);aspect-ratio:1/1.414;object-fit:cover;width:100%} .kg figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
 .plans{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:stretch;margin-top:8px}
 .plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;display:flex;flex-direction:column}
 .plan.best{border:2px solid var(--terra7);box-shadow:0 30px 60px -34px rgba(154,79,52,.55)}
@@ -240,7 +259,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .ribbon{position:absolute;top:-14px;left:30px;background:var(--terra7);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
 .amount.sm{font-size:40px} .plan .btn{justify-content:center} .btn.ghost{background:transparent;color:var(--terra7);border:2px solid var(--terra7);box-shadow:none} .btn.ghost:hover{background:var(--terra7);color:#fff}
 .price .fee,.price .guar{max-width:760px;margin:20px auto 0;text-align:center;justify-content:center}
-@media(max-width:860px){.plans{grid-template-columns:1fr} .plan.best{order:-1} .kg{grid-template-columns:repeat(3,1fr)} .kitfull{padding:22px}}
+@media(max-width:860px){.plans{grid-template-columns:1fr} .plan.best{order:-1} .kg{grid-template-columns:1fr 1fr} .kitfull{padding:22px}}
 </style>
 </head>
 <body>
@@ -254,9 +273,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Guía práctica · Vol. 1 · Terapia de pareja</div>
-      <h1>Qué observar, qué preguntar y cómo intervenir <em>desde la primera sesión de pareja</em></h1>
-      <p class="sub">Una guía con mirada sistémica para psicólogos que empiezan a recibir parejas. Para que la pareja se sienta segura desde el primer encuentro, y tú también.</p>
+      <div class="pill-dl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Descarga digital inmediata</div>
+      <h1 class="big"><span class="num">+50 fichas</span> y una guía completa para <em>tu primera sesión de pareja</em></h1>
+      <p class="sub">Qué observar, qué preguntar y cómo intervenir, con mirada sistémica. Guía de 9 capítulos, 4 módulos, 4 bonos y el Kit esencial de 48 fichas, listos para imprimir o usar en pantalla.</p>
       <a class="btn" href="https://pay.cakto.com.br/zhponco" data-checkout>Quiero la guía <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       <div class="trust"><span><i></i>PDF para leer o imprimir</span><span><i></i>Acceso inmediato por correo</span><span><i></i>Garantía de 7 días</span></div>
     </div>
@@ -419,7 +438,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     </div>
     <div class="kitfull">
       <div class="kh"><span class="tag">Incluido en la opción completa</span><h3>Kit esencial para tu consultorio · 6 módulos, 48 fichas</h3><p>Fichas para cualquier paciente de terapia individual, organizadas por tema y con indicaciones para ti en cada una.</p></div>
-      <div class="kg"><figure><img src="ck-k1.jpg" alt="Portada: Ansiedad" loading="lazy"><figcaption>Ansiedad</figcaption></figure><figure><img src="ck-k2.jpg" alt="Portada: Estado de ánimo" loading="lazy"><figcaption>Estado de ánimo</figcaption></figure><figure><img src="ck-k3.jpg" alt="Portada: Regulación emocional" loading="lazy"><figcaption>Regulación emocional</figcaption></figure><figure><img src="ck-k4.jpg" alt="Portada: Autoestima y autocompasión" loading="lazy"><figcaption>Autoestima y autocompasión</figcaption></figure><figure><img src="ck-k5.jpg" alt="Portada: Estrés y burnout" loading="lazy"><figcaption>Estrés y burnout</figcaption></figure><figure><img src="ck-k6.jpg" alt="Portada: Primera sesión y encuadre" loading="lazy"><figcaption>Primera sesión y encuadre</figcaption></figure></div>
+      <div class="kg"><figure><img src="mk1.jpg" alt="Módulo 1: Ansiedad, portada y una ficha" loading="lazy" style="aspect-ratio:16/9"><figcaption><b>Módulo 1</b> · Ansiedad · 8 fichas</figcaption></figure><figure><img src="mk2.jpg" alt="Módulo 2: Estado de ánimo, portada y una ficha" loading="lazy" style="aspect-ratio:16/9"><figcaption><b>Módulo 2</b> · Estado de ánimo · 8 fichas</figcaption></figure><figure><img src="mk3.jpg" alt="Módulo 3: Regulación emocional, portada y una ficha" loading="lazy" style="aspect-ratio:16/9"><figcaption><b>Módulo 3</b> · Regulación emocional · 8 fichas</figcaption></figure><figure><img src="mk4.jpg" alt="Módulo 4: Autoestima y autocompasión, portada y una ficha" loading="lazy" style="aspect-ratio:16/9"><figcaption><b>Módulo 4</b> · Autoestima y autocompasión · 8 fichas</figcaption></figure><figure><img src="mk5.jpg" alt="Módulo 5: Estrés y burnout, portada y una ficha" loading="lazy" style="aspect-ratio:16/9"><figcaption><b>Módulo 5</b> · Estrés y burnout · 8 fichas</figcaption></figure><figure><img src="mk6.jpg" alt="Módulo 6: Primera sesión y encuadre, portada y una ficha" loading="lazy" style="aspect-ratio:16/9"><figcaption><b>Módulo 6</b> · Primera sesión y encuadre · 8 fichas</figcaption></figure></div>
     </div>  </div>
 </section>
 
