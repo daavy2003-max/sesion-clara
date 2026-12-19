@@ -90,8 +90,9 @@ section{padding:96px 0}
 .g2 img{object-position:50% 40%}
 /* carrossel */
 .car{position:relative}
-.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 26px;scrollbar-width:thin}
-.sl{flex:0 0 290px;margin:0;scroll-snap-align:start}
+.track{display:flex;gap:22px;overflow-x:auto;padding:8px 4px 26px;scrollbar-width:none;-webkit-user-select:none;user-select:none} .track::-webkit-scrollbar{display:none}
+.pgi{aspect-ratio:1/1.414;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 22px 40px -24px rgba(47,50,55,.55),0 1px 3px rgba(47,50,55,.12);pointer-events:none} .pgi img{width:100%;height:100%;object-fit:cover;border-radius:0!important;box-shadow:none!important}
+.sl{flex:0 0 270px;margin:0}
 .zoom{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%}
 .sl img{width:100%;aspect-ratio:1/1.414;object-fit:cover;border-radius:6px;box-shadow:0 22px 40px -24px rgba(47,50,55,.55),0 1px 3px rgba(47,50,55,.12);transition:transform .2s}
 .zoom:hover img{transform:translateY(-3px)}
@@ -147,8 +148,8 @@ section{padding:96px 0}
 .mod{background:#fff;border:1px solid var(--line);border-top:4px solid var(--rose5);border-radius:18px;padding:24px}
 .mod h3{font-size:20px;margin:12px 0 8px} .mod p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
 .bg4{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:18px}
-.bon{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:34% 66%}
-.bon .cv{background:var(--paper);padding:20px;display:flex;align-items:center} .bon .cv img{border-radius:4px;box-shadow:0 16px 28px -16px rgba(47,50,55,.55)} .bon>div:last-child{padding:22px}
+.bon{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:46% 54%}
+.bon .cv{background:var(--paper);padding:22px 26px;display:flex;align-items:center} .bon .cv img{width:100%} .bon .cv img{border-radius:4px;box-shadow:0 16px 28px -16px rgba(47,50,55,.55)} .bon>div:last-child{padding:22px}
 .bon h3{font-size:19.5px;margin:10px 0 6px} .bon p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
 .bt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .val{font-size:13px;color:var(--sage7);font-weight:700} .val s{color:var(--muted);font-weight:400}
@@ -211,7 +212,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   .sl{flex-basis:72%} .nav{display:none}
   .mwrap{grid-template-columns:1fr} .mcv{max-width:240px;margin:0 auto} .mg2{grid-template-columns:1fr}
   .xg{grid-template-columns:1fr 1fr;gap:14px} .xt .cv{padding:16px 22px} .xb{padding:14px} .xb h3{font-size:16px} .xb p{font-size:13.5px}
-  .bon,.kitc{grid-template-columns:120px 1fr!important} .bon .cv,.kitc .cv{padding:14px} .bon>div:last-child,.kitc>div:last-child{padding:16px 16px 16px 6px} .bon h3{font-size:17px} .bon p{font-size:14px} .bt .val{display:none}
+  .bon,.kitc{grid-template-columns:150px 1fr!important} .bon .cv,.kitc .cv{padding:14px} .bon>div:last-child,.kitc>div:last-child{padding:16px 16px 16px 6px} .bon h3{font-size:17px} .bon p{font-size:14px} .bt .val{display:none}
   .kitc .cv img,.exc .cv img{aspect-ratio:auto!important;height:auto!important} .kitc>div:last-child p{font-size:14px} .kitc h3{font-size:17px}
   .pcard .pi{min-height:0;padding:30px 20px}
   .facts .wrap{grid-template-columns:repeat(2,1fr);gap:20px}
@@ -246,16 +247,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @media(max-width:860px){.mrow{grid-template-columns:1fr;gap:22px} .mrow:nth-child(even) .mimg{order:0} .mrow ul{grid-template-columns:1fr} .mrows{gap:46px}}
 .kitfull{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px}
 .kitfull .kh{max-width:720px;margin-bottom:24px} .kitfull h3{font-size:24px;margin:10px 0 8px} .kitfull p{margin:0;color:var(--muted)}
-.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px} .kg figure{margin:0} .kg img{border-radius:6px;box-shadow:0 14px 26px -16px rgba(47,50,55,.5);aspect-ratio:1/1.414;object-fit:cover;width:100%} .kg figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
+.kphoto{border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(47,50,55,.55);margin-bottom:26px;pointer-events:none} .kphoto img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 45%;display:block}
+.kg{display:grid;grid-template-columns:repeat(7,1fr);gap:16px} .kg figure{margin:0;pointer-events:none} .kg img{border-radius:6px;box-shadow:0 14px 26px -16px rgba(47,50,55,.5);aspect-ratio:1/1.414;object-fit:cover;width:100%} .kg figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.3} .kg figcaption b{display:block;color:var(--ink);font-size:13px} .kg .kbon figcaption b{color:var(--terra7)}
 .plans{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:stretch;margin-top:8px}
 .plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;display:flex;flex-direction:column}
-.plan.best{border:2px solid var(--terra7);box-shadow:0 30px 60px -34px rgba(154,79,52,.55)}
+.plan.best{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),#c46f52,#e7b75a,#7f9c88,#c46f52) border-box;box-shadow:0 0 0 6px rgba(231,183,90,.14),0 0 46px -6px rgba(196,111,82,.45),0 34px 70px -34px rgba(154,79,52,.6);animation:spin 6s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg} @keyframes spin{to{--ang:360deg}} @media(prefers-reduced-motion:reduce){.plan.best{animation:none}}
+.pbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:4px 0 20px} .pbox.best{background:linear-gradient(135deg,#fdf3ea,#f8e9e3);border-color:#ecc9b7}
+.pbox .amount{margin:2px 0 10px} .once{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--sage7)} .pbox.best .once{border-color:#ecc9b7;color:var(--terra7)}
+.plan li.gift{list-style:none;margin-left:-20px;background:var(--sage1);border-radius:12px;padding:10px 12px;color:var(--sage7)}
 .plan h3{font-size:23px;margin:8px 0 18px} .plan ul{margin:0 0 22px;padding-left:20px;flex:1} .plan li{margin-bottom:8px;font-size:15.5px}
 .pimg{display:flex;justify-content:center;margin:0 0 22px} .pimg img{aspect-ratio:1/1.414;object-fit:cover;height:auto!important;width:30%;border-radius:5px;box-shadow:0 14px 26px -14px rgba(47,50,55,.55);margin:0 -4%} .pimg img:nth-child(2){position:relative;z-index:2;transform:translateY(-8px) scale(1.08)}
 .ribbon{position:absolute;top:-14px;left:30px;background:var(--terra7);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
 .amount.sm{font-size:40px} .plan .btn{justify-content:center} .btn.ghost{background:transparent;color:var(--terra7);border:2px solid var(--terra7);box-shadow:none} .btn.ghost:hover{background:var(--terra7);color:#fff}
 .price .fee,.price .guar{max-width:760px;margin:20px auto 0;text-align:center;justify-content:center}
-@media(max-width:860px){.plans{grid-template-columns:1fr} .plan.best{order:-1} .kg{grid-template-columns:1fr 1fr} .kitfull{padding:22px}}
+@media(max-width:860px){.plans{grid-template-columns:1fr} .plan.best{order:-1} .kg{grid-template-columns:repeat(4,1fr);gap:12px} .kitfull{padding:22px}}
 
 .mk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .mkc{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:120px 1fr}
@@ -334,24 +340,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Por dentro</div>
-      <h2>Mira las portadas y una página real de cada módulo</h2>
-      <p>Pasa el mouse o toca una portada para ver una ficha (el carrusel se detiene). Haz clic para ampliarla.</p>
+      <h2>Así son las fichas por dentro</h2>
+      <p>Páginas reales del kit, ilustradas y listas para imprimir o usar en pantalla.</p>
     </div>
     <div class="car">
       <button type="button" class="nav prev" aria-label="Anterior">&#8249;</button>
       <div class="track auto" id="track">
-        <figure class="sl"><button type="button" class="zoom" data-src="../pg-k1.jpg" aria-label="Ver por dentro: Módulo 1 · Ansiedad"><span class="flip"><img class="fc" src="../ck-k1.jpg" alt="Portada: Módulo 1 · Ansiedad" loading="lazy"><img class="fp" src="../pg-k1.jpg" alt="Ficha: Mi termómetro de la ansiedad" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 1 · Ansiedad</b><span>Ficha: Mi termómetro de la ansiedad</span></figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="../pg-k2.jpg" aria-label="Ver por dentro: Módulo 2 · Estado de ánimo"><span class="flip"><img class="fc" src="../ck-k2.jpg" alt="Portada: Módulo 2 · Estado de ánimo" loading="lazy"><img class="fp" src="../pg-k2.jpg" alt="Ficha: Qué le pasa al ánimo" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 2 · Estado de ánimo</b><span>Ficha: Qué le pasa al ánimo</span></figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="../pg-k3.jpg" aria-label="Ver por dentro: Módulo 3 · Regulación emocional"><span class="flip"><img class="fc" src="../ck-k3.jpg" alt="Portada: Módulo 3 · Regulación emocional" loading="lazy"><img class="fp" src="../pg-k3.jpg" alt="Ficha: Para qué sirven las emociones" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 3 · Regulación emocional</b><span>Ficha: Para qué sirven las emociones</span></figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="../pg-k4.jpg" aria-label="Ver por dentro: Módulo 4 · Autoestima y autocompasión"><span class="flip"><img class="fc" src="../ck-k4.jpg" alt="Portada: Módulo 4 · Autoestima y autocompasión" loading="lazy"><img class="fp" src="../pg-k4.jpg" alt="Ficha: Cómo me hablo por dentro" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 4 · Autoestima y autocompasión</b><span>Ficha: Cómo me hablo por dentro</span></figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="../pg-k5.jpg" aria-label="Ver por dentro: Módulo 5 · Estrés y burnout"><span class="flip"><img class="fc" src="../ck-k5.jpg" alt="Portada: Módulo 5 · Estrés y burnout" loading="lazy"><img class="fp" src="../pg-k5.jpg" alt="Ficha: Señales de estrés" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 5 · Estrés y burnout</b><span>Ficha: Señales de estrés</span></figcaption></figure>
-        <figure class="sl"><button type="button" class="zoom" data-src="../pg-k6.jpg" aria-label="Ver por dentro: Módulo 6 · Primera sesión y encuadre"><span class="flip"><img class="fc" src="../ck-k6.jpg" alt="Portada: Módulo 6 · Primera sesión y encuadre" loading="lazy"><img class="fp" src="../pg-k6.jpg" alt="Ficha: Guion de la primera sesión" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 6 · Primera sesión y encuadre</b><span>Ficha: Guion de la primera sesión</span></figcaption></figure>
-        <figure class="sl" aria-hidden="true"><button type="button" class="zoom" data-src="../pg-k1.jpg" aria-label="Ver por dentro: Módulo 1 · Ansiedad"><span class="flip"><img class="fc" src="../ck-k1.jpg" alt="Portada: Módulo 1 · Ansiedad" loading="lazy"><img class="fp" src="../pg-k1.jpg" alt="Ficha: Mi termómetro de la ansiedad" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 1 · Ansiedad</b><span>Ficha: Mi termómetro de la ansiedad</span></figcaption></figure>
-        <figure class="sl" aria-hidden="true"><button type="button" class="zoom" data-src="../pg-k2.jpg" aria-label="Ver por dentro: Módulo 2 · Estado de ánimo"><span class="flip"><img class="fc" src="../ck-k2.jpg" alt="Portada: Módulo 2 · Estado de ánimo" loading="lazy"><img class="fp" src="../pg-k2.jpg" alt="Ficha: Qué le pasa al ánimo" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 2 · Estado de ánimo</b><span>Ficha: Qué le pasa al ánimo</span></figcaption></figure>
-        <figure class="sl" aria-hidden="true"><button type="button" class="zoom" data-src="../pg-k3.jpg" aria-label="Ver por dentro: Módulo 3 · Regulación emocional"><span class="flip"><img class="fc" src="../ck-k3.jpg" alt="Portada: Módulo 3 · Regulación emocional" loading="lazy"><img class="fp" src="../pg-k3.jpg" alt="Ficha: Para qué sirven las emociones" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 3 · Regulación emocional</b><span>Ficha: Para qué sirven las emociones</span></figcaption></figure>
-        <figure class="sl" aria-hidden="true"><button type="button" class="zoom" data-src="../pg-k4.jpg" aria-label="Ver por dentro: Módulo 4 · Autoestima y autocompasión"><span class="flip"><img class="fc" src="../ck-k4.jpg" alt="Portada: Módulo 4 · Autoestima y autocompasión" loading="lazy"><img class="fp" src="../pg-k4.jpg" alt="Ficha: Cómo me hablo por dentro" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 4 · Autoestima y autocompasión</b><span>Ficha: Cómo me hablo por dentro</span></figcaption></figure>
-        <figure class="sl" aria-hidden="true"><button type="button" class="zoom" data-src="../pg-k5.jpg" aria-label="Ver por dentro: Módulo 5 · Estrés y burnout"><span class="flip"><img class="fc" src="../ck-k5.jpg" alt="Portada: Módulo 5 · Estrés y burnout" loading="lazy"><img class="fp" src="../pg-k5.jpg" alt="Ficha: Señales de estrés" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 5 · Estrés y burnout</b><span>Ficha: Señales de estrés</span></figcaption></figure>
-        <figure class="sl" aria-hidden="true"><button type="button" class="zoom" data-src="../pg-k6.jpg" aria-label="Ver por dentro: Módulo 6 · Primera sesión y encuadre"><span class="flip"><img class="fc" src="../ck-k6.jpg" alt="Portada: Módulo 6 · Primera sesión y encuadre" loading="lazy"><img class="fp" src="../pg-k6.jpg" alt="Ficha: Guion de la primera sesión" loading="lazy"><span class="fl">Ver por dentro</span></span></button><figcaption><b>Módulo 6 · Primera sesión y encuadre</b><span>Ficha: Guion de la primera sesión</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v12.jpg" alt="Módulo 1 · Ansiedad: Ficha: Mi termómetro de la ansiedad" loading="lazy" draggable="false"></div><figcaption><b>Módulo 1 · Ansiedad</b><span>Ficha: Mi termómetro de la ansiedad</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v13.jpg" alt="Módulo 1 · Ansiedad: Ficha: Volver al presente: respiración y anclaje" loading="lazy" draggable="false"></div><figcaption><b>Módulo 1 · Ansiedad</b><span>Ficha: Volver al presente: respiración y anclaje</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v20.jpg" alt="Módulo 2 · Estado de ánimo: Ficha: Qué le pasa al ánimo" loading="lazy" draggable="false"></div><figcaption><b>Módulo 2 · Estado de ánimo</b><span>Ficha: Qué le pasa al ánimo</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v23.jpg" alt="Módulo 2 · Estado de ánimo: Ficha: Mi semana en pequeños pasos" loading="lazy" draggable="false"></div><figcaption><b>Módulo 2 · Estado de ánimo</b><span>Ficha: Mi semana en pequeños pasos</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v30.jpg" alt="Módulo 3 · Regulación emocional: Ficha: Para qué sirven las emociones" loading="lazy" draggable="false"></div><figcaption><b>Módulo 3 · Regulación emocional</b><span>Ficha: Para qué sirven las emociones</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v33.jpg" alt="Módulo 3 · Regulación emocional: Ficha: Pausa antes de reaccionar" loading="lazy" draggable="false"></div><figcaption><b>Módulo 3 · Regulación emocional</b><span>Ficha: Pausa antes de reaccionar</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v40.jpg" alt="Módulo 4 · Autoestima: Ficha: Cómo me hablo por dentro" loading="lazy" draggable="false"></div><figcaption><b>Módulo 4 · Autoestima</b><span>Ficha: Cómo me hablo por dentro</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v43.jpg" alt="Módulo 4 · Autoestima: Ficha: Lo que es importante para mí" loading="lazy" draggable="false"></div><figcaption><b>Módulo 4 · Autoestima</b><span>Ficha: Lo que es importante para mí</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v50.jpg" alt="Módulo 5 · Estrés y burnout: Ficha: Señales de estrés" loading="lazy" draggable="false"></div><figcaption><b>Módulo 5 · Estrés y burnout</b><span>Ficha: Señales de estrés</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v53.jpg" alt="Módulo 5 · Estrés y burnout: Ficha: Mis prioridades de la semana" loading="lazy" draggable="false"></div><figcaption><b>Módulo 5 · Estrés y burnout</b><span>Ficha: Mis prioridades de la semana</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v60.jpg" alt="Módulo 6 · Primera sesión: Ficha: Guion de la primera sesión" loading="lazy" draggable="false"></div><figcaption><b>Módulo 6 · Primera sesión</b><span>Ficha: Guion de la primera sesión</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-v63.jpg" alt="Módulo 6 · Primera sesión: Ficha: Acuerdo de trabajo" loading="lazy" draggable="false"></div><figcaption><b>Módulo 6 · Primera sesión</b><span>Ficha: Acuerdo de trabajo</span></figcaption></figure>
+        <figure class="sl"><div class="pgi"><img src="../pg-b5.jpg" alt="Bono · Plantillas del consultorio: Agenda semanal de sesiones" loading="lazy" draggable="false"></div><figcaption><b>Bono · Plantillas del consultorio</b><span>Agenda semanal de sesiones</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v12.jpg" alt="Módulo 1 · Ansiedad: Ficha: Mi termómetro de la ansiedad" loading="lazy" draggable="false"></div><figcaption><b>Módulo 1 · Ansiedad</b><span>Ficha: Mi termómetro de la ansiedad</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v13.jpg" alt="Módulo 1 · Ansiedad: Ficha: Volver al presente: respiración y anclaje" loading="lazy" draggable="false"></div><figcaption><b>Módulo 1 · Ansiedad</b><span>Ficha: Volver al presente: respiración y anclaje</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v20.jpg" alt="Módulo 2 · Estado de ánimo: Ficha: Qué le pasa al ánimo" loading="lazy" draggable="false"></div><figcaption><b>Módulo 2 · Estado de ánimo</b><span>Ficha: Qué le pasa al ánimo</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v23.jpg" alt="Módulo 2 · Estado de ánimo: Ficha: Mi semana en pequeños pasos" loading="lazy" draggable="false"></div><figcaption><b>Módulo 2 · Estado de ánimo</b><span>Ficha: Mi semana en pequeños pasos</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v30.jpg" alt="Módulo 3 · Regulación emocional: Ficha: Para qué sirven las emociones" loading="lazy" draggable="false"></div><figcaption><b>Módulo 3 · Regulación emocional</b><span>Ficha: Para qué sirven las emociones</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v33.jpg" alt="Módulo 3 · Regulación emocional: Ficha: Pausa antes de reaccionar" loading="lazy" draggable="false"></div><figcaption><b>Módulo 3 · Regulación emocional</b><span>Ficha: Pausa antes de reaccionar</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v40.jpg" alt="Módulo 4 · Autoestima: Ficha: Cómo me hablo por dentro" loading="lazy" draggable="false"></div><figcaption><b>Módulo 4 · Autoestima</b><span>Ficha: Cómo me hablo por dentro</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v43.jpg" alt="Módulo 4 · Autoestima: Ficha: Lo que es importante para mí" loading="lazy" draggable="false"></div><figcaption><b>Módulo 4 · Autoestima</b><span>Ficha: Lo que es importante para mí</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v50.jpg" alt="Módulo 5 · Estrés y burnout: Ficha: Señales de estrés" loading="lazy" draggable="false"></div><figcaption><b>Módulo 5 · Estrés y burnout</b><span>Ficha: Señales de estrés</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v53.jpg" alt="Módulo 5 · Estrés y burnout: Ficha: Mis prioridades de la semana" loading="lazy" draggable="false"></div><figcaption><b>Módulo 5 · Estrés y burnout</b><span>Ficha: Mis prioridades de la semana</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v60.jpg" alt="Módulo 6 · Primera sesión: Ficha: Guion de la primera sesión" loading="lazy" draggable="false"></div><figcaption><b>Módulo 6 · Primera sesión</b><span>Ficha: Guion de la primera sesión</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-v63.jpg" alt="Módulo 6 · Primera sesión: Ficha: Acuerdo de trabajo" loading="lazy" draggable="false"></div><figcaption><b>Módulo 6 · Primera sesión</b><span>Ficha: Acuerdo de trabajo</span></figcaption></figure>
+        <figure class="sl" aria-hidden="true"><div class="pgi"><img src="../pg-b5.jpg" alt="Bono · Plantillas del consultorio: Agenda semanal de sesiones" loading="lazy" draggable="false"></div><figcaption><b>Bono · Plantillas del consultorio</b><span>Agenda semanal de sesiones</span></figcaption></figure>
       </div>
       <button type="button" class="nav next" aria-label="Siguiente">&#8250;</button>
     </div>
@@ -422,9 +442,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <li>48 fichas con indicaciones para ti</li>
         <li>Para imprimir o usar en pantalla, cuantas veces necesites</li>
         <li>Acceso inmediato en tu área de miembros</li>
+        <li class="gift"><b>Bono de regalo:</b> Plantillas del consultorio (agenda, calendario, registro de pacientes, pagos, recibos y lista de espera)</li>
       </ul>
-      <div class="amount sm">US$ 7,90<small>pago único · en la moneda de tu país</small></div>
-      <a class="btn" style="margin-top:22px" href="https://pay.cakto.com.br/oxyjema" data-checkout>Quiero el kit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <div class="pbox best"><div class="amount sm">US$ 7,90</div><span class="once">Pago único · en la moneda de tu país · acceso inmediato</span></div>
+      <a class="btn" href="https://pay.cakto.com.br/oxyjema" data-checkout>Quiero el kit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       <p class="fee">Al pagar, la plataforma suma una pequeña tarifa de servicio. Ves el total exacto antes de confirmar.</p>
       <div class="guar"><svg viewBox="0 0 34 34" fill="none" stroke="#7f9c88" stroke-width="2"><path d="M17 3l11 4v9c0 7-5 12-11 15C11 28 6 23 6 16V7z"/><path d="M12 17l4 4 7-8"/></svg><span><b>Garantía de 7 días.</b> Si no te sirve, te devolvemos el dinero.</span></div>
     </div>
@@ -453,13 +474,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© 2026 Sesión Clara · Material de apoyo para psicólogos</span><span>Contenido revisado por una psicóloga clínica con enfoque sistémico</span></div></footer>
 <div class="sticky" id="sticky"><div><b>US$ 7,90</b><span>Kit esencial · 48 fichas</span></div><a href="https://pay.cakto.com.br/oxyjema" data-checkout>Quiero el kit</a></div>
 
-<dialog id="lb"><button type="button" aria-label="Cerrar" onclick="this.parentNode.close()">&times;</button><img id="lbi" alt=""></dialog>
 <script>
-(function(){var tr=document.getElementById('track'),lb=document.getElementById('lb'),li=document.getElementById('lbi');
-document.querySelectorAll('.zoom').forEach(function(b){b.addEventListener('click',function(){var sl=b.closest('.sl');
-if(matchMedia('(hover:none)').matches&&!sl.classList.contains('show')){document.querySelectorAll('.sl.show').forEach(function(x){x.classList.remove('show')});sl.classList.add('show');return}
-li.src=b.dataset.src;lb.showModal&&lb.showModal()})});
-lb.addEventListener('click',function(ev){if(ev.target===lb)lb.close()});
+(function(){var tr=document.getElementById('track');tr.addEventListener('contextmenu',function(e){e.preventDefault()});
 var step=function(){return tr.querySelector('.sl').offsetWidth+22};
 var hold=false,resume=0,pos=0,half=function(){return tr.scrollWidth/2};
 function pause(ms){hold=true;clearTimeout(resume);resume=setTimeout(function(){hold=false;pos=tr.scrollLeft},ms||2500)}
@@ -468,7 +484,7 @@ document.querySelector('.nav.next').onclick=function(){pause(4000);tr.scrollBy({
 tr.addEventListener('mouseenter',function(){hold=true;clearTimeout(resume)});tr.addEventListener('mouseleave',function(){pause(600)});
 tr.addEventListener('touchstart',function(){hold=true;clearTimeout(resume)},{passive:true});tr.addEventListener('touchend',function(){pause(3000)},{passive:true});
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-(function loop(){if(!hold&&!document.hidden&&!reduce&&!(lb.open)){pos+=0.6;if(pos>=half())pos-=half();tr.scrollLeft=pos}else{pos=tr.scrollLeft;if(pos>=half())pos-=half()}requestAnimationFrame(loop)})();
+(function loop(){if(!hold&&!document.hidden&&!reduce&&true){pos+=0.6;if(pos>=half())pos-=half();tr.scrollLeft=pos}else{pos=tr.scrollLeft;if(pos>=half())pos-=half()}requestAnimationFrame(loop)})();
 var st=document.getElementById('sticky');if(st){addEventListener('scroll',function(){st.classList.toggle('on',scrollY>600)},{passive:true})}
 document.querySelectorAll('a[data-checkout]').forEach(function(a){a.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{value:7.90,currency:'USD',content_name:'Kit esencial'})}catch(e){}})});
 })();
