@@ -264,6 +264,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @media(max-width:860px){.plans{grid-template-columns:1fr} .plan.best{order:-1} .kg{grid-template-columns:repeat(4,1fr);gap:12px} .kitfull{padding:22px}}
 .kg{grid-template-columns:repeat(7,minmax(0,1fr))}.note2{background:#fff;border:1.5px dashed var(--terra4);border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:16px;line-height:1.55}.note2 b{display:block;color:var(--terra7);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}.note2 small{display:block;color:var(--muted);margin-top:8px;font-style:italic}
 @media(max-width:860px){.kg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.livepill{display:inline-flex;align-items:center;gap:8px;margin-left:8px;background:#fdf0d3;color:#6b4312;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none}.livepill i{width:8px;height:8px;border-radius:50%;background:#c46f52;animation:lp 1.8s ease-out infinite}@media(max-width:860px){.livepill{margin:10px 0 0}}
+.live{background:var(--sage7);color:#fff}.live h2{color:#fff}.live .lh{max-width:720px;margin:0 auto 34px;text-align:center}.live .lh p{color:#e6efe9;font-size:18px;margin:12px 0 0}
+.livetag{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.14);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}.livetag i{width:9px;height:9px;border-radius:50%;background:#e7b75a;animation:lp 1.8s ease-out infinite}
+@keyframes lp{0%{box-shadow:0 0 0 0 rgba(231,183,90,.7)}100%{box-shadow:0 0 0 12px rgba(231,183,90,0)}}@media(prefers-reduced-motion:reduce){.livetag i{animation:none}}
+.live .lg{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin:0 auto}.live .lc{background:#fff;color:var(--ink);border-radius:18px;padding:26px 28px}.live .lc.next{background:#fdf3ea}
+.live .lt{display:inline-block;background:var(--sage1);color:var(--sage7);font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px}.live .next .lt{background:#f3d9b0;color:#6b4312}.live h3{font-size:21px;margin:12px 0 12px}
+.live ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.live li{padding-left:24px;position:relative;font-size:15.5px}.live li:before{content:'+';position:absolute;left:0;top:-1px;font-weight:700;color:var(--terra7)}
+.live .ln{text-align:center;color:#d5e2da;font-size:14px;max-width:640px;margin:22px auto 0}
+@media(max-width:860px){.live .lg{grid-template-columns:1fr}}
 .from{margin:14px 0 0;font-size:15.5px;color:var(--muted)}.from b{color:var(--ink)}
 .spot .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}.spot .spi img{width:100%;border-radius:12px;box-shadow:0 30px 60px -30px rgba(47,50,55,.5);pointer-events:none}
 .spot p{color:var(--muted);margin:10px 0 18px}.spot .zoom{width:100%;border-radius:12px;box-shadow:0 18px 40px -22px rgba(47,50,55,.5);margin:0 0 20px;pointer-events:none}
@@ -319,6 +328,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .spot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.spot li{padding-left:28px;position:relative}.spot li:before{content:'';position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid var(--sage7);border-bottom:2.5px solid var(--sage7);transform:rotate(-45deg)}
 .capd{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 26px;margin:0 0 10px}.capd summary{padding:20px 0;font-weight:700;font-size:18px;cursor:pointer}.capd .caps{padding-bottom:26px}
 @media(max-width:860px){.spot .wrap{grid-template-columns:1fr;gap:26px}.spot .spi{max-width:300px;margin:0 auto}.capd{padding:0 16px}}
+.live{background:var(--sage7);color:#fff}.live h2{color:#fff}.live .lh{max-width:720px;margin:0 auto 34px;text-align:center}.live .lh p{color:#e6efe9;font-size:18px;margin:12px 0 0}
+.livetag{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.14);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}.livetag i{width:9px;height:9px;border-radius:50%;background:#e7b75a;animation:lp 1.8s ease-out infinite}
+@keyframes lp{0%{box-shadow:0 0 0 0 rgba(231,183,90,.7)}100%{box-shadow:0 0 0 12px rgba(231,183,90,0)}}@media(prefers-reduced-motion:reduce){.livetag i{animation:none}}
+.live .lg{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin:0 auto}.live .lc{background:#fff;color:var(--ink);border-radius:18px;padding:26px 28px}.live .lc.next{background:#fdf3ea}
+.live .lt{display:inline-block;background:var(--sage1);color:var(--sage7);font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px}.live .next .lt{background:#f3d9b0;color:#6b4312}.live h3{font-size:21px;margin:12px 0 12px}
+.live ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.live li{padding-left:24px;position:relative;font-size:15.5px}.live li:before{content:'+';position:absolute;left:0;top:-1px;font-weight:700;color:var(--terra7)}
+.live .ln{text-align:center;color:#d5e2da;font-size:14px;max-width:640px;margin:22px auto 0}
+@media(max-width:860px){.live .lg{grid-template-columns:1fr}}
+.livepill{display:inline-flex;align-items:center;gap:8px;margin-left:8px;background:#fdf0d3;color:#6b4312;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none}.livepill i{width:8px;height:8px;border-radius:50%;background:#c46f52;animation:lp 1.8s ease-out infinite}@media(max-width:860px){.livepill{margin:10px 0 0}}
 </style>
 </head>
 <body>
@@ -331,11 +349,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="pill-dl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Para psicólogos y terapeutas</div>
+      <div class="pill-dl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>Para psicólogos y terapeutas</div><a class="livepill" href="#novedades"><i></i>En constante desarrollo</a>
       <h1 class="big"><span class="num">+50 herramientas clínicas</span> para llegar a cada sesión <em>con un plan</em></h1>
       <p class="sub">Ansiedad, estado de ánimo, emociones, autoestima, estrés y primera sesión. Eliges el tema, abres la ficha y la usas hoy: impresa, como tarea o en pantalla.</p>
       <a class="btn" href="https://pay.cakto.com.br/oxyjema" data-checkout>Quiero el kit · US$ 7,90 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-      <div class="trust"><span><i></i>PDF para imprimir o completar</span><span><i></i>Acceso inmediato por correo</span><span><i></i>Garantía de 7 días</span></div>
+      <div class="trust"><span><i></i>PDF para imprimir o completar</span><span><i></i>Acceso inmediato por correo</span><span><i></i>Garantía de 14 días</span><span><i></i>Actualizaciones incluidas</span></div>
     </div>
     <div class="hero-img">
       <div class="stack"><img class="s2" src="../ck-k2.jpg" alt="Portada: Estado de ánimo"><img class="s3" src="../ck-k4.jpg" alt="Portada: Autoestima"><img class="s1" src="../ck-k1.jpg" alt="Portada: Ansiedad" fetchpriority="high"></div>
@@ -348,7 +366,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   <div><b>+50</b><span>herramientas listas para usar</span></div>
   <div><b>6</b><span>temas de consulta</span></div>
   <div><b>1 nota</b><span>para ti en cada ficha</span></div>
-  <div><b>7 días</b><span>de garantía</span></div>
+  <div><b>14 días</b><span>de garantía</span></div>
 </div></div>
 
 <section class="pains"><div class="wrap">
@@ -427,15 +445,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
         <li>Para imprimir o completar en pantalla, cuantas veces necesites</li>
         <li>Con espacio para tu nombre al pie de cada ficha</li>
         <li>Acceso inmediato en tu área de miembros</li>
+        <li><b>Actualizaciones del Kit sin costo</b></li>
         <li class="gift"><b>Bono de regalo:</b> Plantillas del consultorio (agenda, calendario, registro de pacientes, pagos, recibos y lista de espera)</li>
       </ul>
       <div class="pbox best"><div class="amount sm">US$ 7,90</div><span class="once">Pago único · en la moneda de tu país · acceso inmediato</span></div>
       <a class="btn" href="https://pay.cakto.com.br/oxyjema" data-checkout>Quiero el kit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       <p class="fee">Al pagar, la plataforma suma una pequeña tarifa de servicio. Ves el total exacto antes de confirmar.</p>
-      <div class="guar"><svg viewBox="0 0 34 34" fill="none" stroke="#7f9c88" stroke-width="2"><path d="M17 3l11 4v9c0 7-5 12-11 15C11 28 6 23 6 16V7z"/><path d="M12 17l4 4 7-8"/></svg><span><b>Garantía de 7 días.</b> Si no te sirve, te devolvemos el dinero.</span></div>
+      <div class="guar"><svg viewBox="0 0 34 34" fill="none" stroke="#7f9c88" stroke-width="2"><path d="M17 3l11 4v9c0 7-5 12-11 15C11 28 6 23 6 16V7z"/><path d="M12 17l4 4 7-8"/></svg><span><b>Garantía de 14 días.</b> Si no te sirve, te devolvemos el dinero.</span></div>
     </div>
   </div>
 </section>
+
+<section class="live" id="novedades"><div class="wrap">
+  <div class="lh"><div class="livetag"><i></i>En constante desarrollo</div>
+  <h2>Compras una vez. El kit sigue creciendo.</h2>
+  <p>Seguimos escribiendo y sumando material. Cuando publicamos algo nuevo del Kit, aparece en tu área de miembros, <b>sin pagar de nuevo</b>.</p></div>
+  <div class="lg">
+    <div class="lc"><span class="lt">Recién agregado</span><h3>Diciembre de 2026</h3><ul><li>Fichas para completar en pantalla</li><li>Tu nombre al pie de cada ficha</li><li>Todas las fichas, ilustradas de nuevo</li><li>Bono: Plantillas del consultorio</li></ul></div>
+    <div class="lc next"><span class="lt">En preparación</span><h3>Lo próximo que vas a recibir</h3><ul><li>TDAH en adultos</li><li>TOC</li><li>Duelo</li><li>Vínculos y familia</li><li>Bono de trauma: fichas de estabilización</li><li>Mapa para encontrar tu ficha en un minuto</li></ul></div>
+  </div>
+  <p class="ln">Lo que está en preparación se publica después de la revisión profesional, así que no tiene fecha fija. Todavía no está incluido en la descarga de hoy.</p>
+</div></section>
 
 <section>
   <div class="wrap">
@@ -503,7 +533,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section>
   <div class="wrap narrow">
     <div class="head"><div class="eyebrow">Preguntas frecuentes</div><h2>Antes de decidir</h2></div>
-    <details><summary>¿Para qué pacientes sirve?</summary><p>Para terapia individual con adultos: ansiedad, ánimo bajo, regulación emocional, autoestima y estrés. El módulo 6 te ayuda a ordenar la primera sesión y el encuadre con cualquier paciente.</p></details><details><summary>¿En qué formato recibo el material?</summary><p>En PDF: 6 módulos y las plantillas. Puedes imprimirlos cuantas veces necesites para tu práctica.</p></details><details><summary>¿Puedo escribir en las fichas desde la computadora?</summary><p>Sí. Las fichas para completar tienen campos para escribir y casillas para marcar, y al pie puedes poner tu nombre una sola vez por archivo. Para guardar lo escrito, descarga el PDF y ábrelo con un lector como Adobe Acrobat Reader, que es gratuito.</p></details><details><summary>¿Cómo y cuándo lo recibo?</summary><p>Cuando el pago se aprueba, recibes por correo el acceso a tu área de miembros, donde descargas los 6 módulos y las plantillas.</p></details><details><summary>¿Reemplaza una formación o la supervisión?</summary><p>No. Es un material de apoyo para el día a día del consultorio. La formación y la supervisión clínica siguen siendo necesarias.</p></details><details><summary>¿Sirve para casos de riesgo?</summary><p>No como tratamiento. Cada módulo sensible trae un aviso de derivación: ante riesgo de suicidio, violencia o crisis, se prioriza la seguridad y se deriva al servicio especializado.</p></details><details><summary>¿En qué moneda pago?</summary><p>Pagas en la moneda de tu país (o en dólares, según el país), con las formas de pago disponibles allí. Al pagar, la plataforma suma una pequeña tarifa de servicio, y ves el total exacto antes de confirmar.</p></details><details><summary>¿Y si no es lo que esperaba?</summary><p>Tienes 7 días de garantía. Si no te sirve, pides el reembolso y te devolvemos el dinero, sin preguntas.</p></details>
+    <details><summary>¿Para qué pacientes sirve?</summary><p>Para terapia individual con adultos: ansiedad, ánimo bajo, regulación emocional, autoestima y estrés. El módulo 6 te ayuda a ordenar la primera sesión y el encuadre con cualquier paciente.</p></details><details><summary>¿En qué formato recibo el material?</summary><p>En PDF: 6 módulos y las plantillas. Puedes imprimirlos cuantas veces necesites para tu práctica.</p></details><details><summary>¿Qué pasa cuando agregan material nuevo?</summary><p>Lo recibes sin pagar de nuevo. El Kit esencial está en constante desarrollo: cada ficha, módulo o bono nuevo del Kit aparece en tu área de miembros. Los próximos temas pasan antes por revisión profesional, por eso no damos una fecha fija.</p></details><details><summary>¿Puedo escribir en las fichas desde la computadora?</summary><p>Sí. Las fichas para completar tienen campos para escribir y casillas para marcar, y al pie puedes poner tu nombre una sola vez por archivo. Para guardar lo escrito, descarga el PDF y ábrelo con un lector como Adobe Acrobat Reader, que es gratuito.</p></details><details><summary>¿Cómo y cuándo lo recibo?</summary><p>Cuando el pago se aprueba, recibes por correo el acceso a tu área de miembros, donde descargas los 6 módulos y las plantillas.</p></details><details><summary>¿Reemplaza una formación o la supervisión?</summary><p>No. Es un material de apoyo para el día a día del consultorio. La formación y la supervisión clínica siguen siendo necesarias.</p></details><details><summary>¿Sirve para casos de riesgo?</summary><p>No como tratamiento. Cada módulo sensible trae un aviso de derivación: ante riesgo de suicidio, violencia o crisis, se prioriza la seguridad y se deriva al servicio especializado.</p></details><details><summary>¿En qué moneda pago?</summary><p>Pagas en la moneda de tu país (o en dólares, según el país), con las formas de pago disponibles allí. Al pagar, la plataforma suma una pequeña tarifa de servicio, y ves el total exacto antes de confirmar.</p></details><details><summary>¿Y si no es lo que esperaba?</summary><p>Tienes 14 días de garantía. Si no te sirve, pides el reembolso y te devolvemos el dinero, sin preguntas.</p></details>
   </div>
 </section>
 
