@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu opinión sobre el Kit | Sesión Clara</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Cuéntanos cómo te fue con las fichas.">
+<meta name="description" content="Cómo dejar tu opinión sobre las fichas.">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -358,16 +358,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 </head>
 <body>
 <header class="top" style="top:0"><div class="wrap"><a class="brand" href="../"><img src="../logo.svg" alt="">Sesión Clara</a></div></header>
-<main class="pt0" style="max-width:680px"><div id="okk" hidden><h1>Gracias por contarnos</h1><p class="sub">Leemos todas las opiniones y nos ayudan a decidir qué sumamos al Kit.</p></div>
-<form id="of"><h1>¿Cómo te fue con las fichas?</h1><p class="sub">Lo bueno y lo que mejorarías. Tarda dos minutos.</p>
-<div class="fs"><h2>¿Qué tan útil te resultó?</h2><fieldset class="stars" aria-label="Del 1 al 5"><label><input type="radio" name="n" value="1" required><span>1</span></label><label><input type="radio" name="n" value="2"><span>2</span></label><label><input type="radio" name="n" value="3"><span>3</span></label><label><input type="radio" name="n" value="4"><span>4</span></label><label><input type="radio" name="n" value="5"><span>5</span></label></fieldset><p style="margin:10px 0 0">1 es nada útil y 5 es muy útil.</p></div>
-<div class="fs"><label class="l" for="o1">¿Qué ficha usaste y cómo te fue?</label><p>Sin datos de tus pacientes, por favor.</p><textarea id="o1" required maxlength="1200"></textarea></div>
-<div class="fs"><label class="l" for="o2">¿Qué mejorarías o qué tema te falta?</label><textarea id="o2" maxlength="1200"></textarea></div>
-<div class="fs"><label class="l" for="o3">Nombre, profesión y país</label><p>Opcional. Por ejemplo: Ana P., psicóloga, México.</p><input type="text" id="o3" maxlength="120"></div>
-<div class="fs"><label class="ck"><input type="checkbox" id="o4"><span>Autorizo a Sesión Clara a publicar mi opinión con el nombre que escribí. Si no marcas esta casilla, solo la leemos nosotros.</span></label></div>
-<button class="btn send" type="submit">Enviar mi opinión</button><p id="msg" role="status"></p></form></main><footer><div class="wrap"><span>© 2026 Sesión Clara · Material de apoyo para psicólogos</span></div></footer>
-<script>
-document.getElementById('of').addEventListener('submit',function(ev){ev.preventDefault();var f=this,g=function(i){return document.getElementById(i)},b=f.querySelector('.send'),m=g('msg');b.disabled=true;m.className='';m.textContent='Enviando…';
-fetch("https://formsubmit.co/ajax/du4rteadstest@gmail.com",{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Nueva opinión sobre el Kit: '+f.n.value+'/5',nota:f.n.value,opinion:g('o1').value,mejoraria:g('o2').value||'-',nombre:g('o3').value||'-',autoriza_publicar:g('o4').checked?'SI':'NO',_template:'table'})}).then(function(r){return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;f.hidden=true;g('okk').hidden=false;scrollTo(0,0)}).catch(function(){b.disabled=false;m.className='bad';m.textContent='No pudimos enviarla. Tu texto sigue aquí: espera un momento y prueba de nuevo.'})});
-</script></body>
+<main class="pt0" style="max-width:680px"><h1>¿Cómo te fue con las fichas?</h1><p class="sub">Cuéntanos lo bueno y lo que mejorarías. Tarda dos minutos y nos ayuda a decidir qué sumamos al Kit.</p>
+<div class="fs"><h2>1. Entra a tu área de miembros</h2><p style="margin:0">Con el mismo enlace que recibiste por correo al comprar.</p></div>
+<div class="fs"><h2>2. Abre el módulo que usaste</h2><p style="margin:0">Cada PDF tiene su propia valoración: elige el que más te sirvió, o el que no te convenció.</p></div>
+<div class="fs"><h2>3. Valóralo y escribe tu opinión</h2><p>Qué ficha usaste, cómo te fue y qué cambiarías. Sin datos de tus pacientes, por favor.</p><p style="margin:0">Si nos autorizas a publicarla en esta página, agrega al final: <b>“Pueden publicarla”</b>, con el nombre, la profesión y el país que quieras mostrar.</p></div>
+<p class="sub" style="font-size:16px;margin:22px 0 0">Las críticas también nos sirven: leemos todas.</p></main><footer><div class="wrap"><span>© 2026 Sesión Clara · Material de apoyo para psicólogos</span></div></footer>
+</body>
 </html>
