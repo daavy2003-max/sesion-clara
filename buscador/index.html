@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador de fichas | Sesión Clara</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Escribe lo que trae tu paciente y encuentra con qué ficha empezar.">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+
+
+
+<style>
+@font-face{font-family:'Lora';src:url(../lora.woff) format('woff');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Lora';src:url(../lora-italic.woff) format('woff');font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(../dmsans.woff) format('woff');font-weight:100 1000;font-display:swap}
+:root{--cream:#fbf7f1;--paper:#f3ece2;--line:#e2d7c9;--sage1:#e3ebe4;--sage5:#7f9c88;--sage7:#4f6b5a;--terra4:#d08b6c;--terra7:#9a4f34;--rose2:#efd5cf;--rose5:#c48a84;--rose8:#8a5257;--ink:#2f3237;--muted:#5e6168}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:'Lora',Georgia,serif;font-weight:600;line-height:1.18;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra7)}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--terra7);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:18px 30px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(154,79,52,.7);transition:transform .15s,background .15s}
+.btn:hover{background:#86412a;transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust i{width:7px;height:7px;border-radius:50%;background:var(--sage5);display:inline-block}
+/* topo */
+.top{position:absolute;top:40px;left:0;right:0;z-index:5}
+.promo{height:40px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--terra7);color:#fff;font-size:13.5px;font-weight:500;letter-spacing:.01em;padding:0 12px;white-space:nowrap}
+.promo b{font-variant-numeric:tabular-nums;font-weight:700} .promo .sh{display:none}
+.ended .promo{display:none} .ended .top{top:0} .ended [data-promo]{display:none!important} [data-after]{display:none!important} .ended [data-after]{display:inline!important}
+@media(max-width:420px){.promo{font-size:13px;gap:6px} .promo .long,.promo .lg{display:none} .promo .sh{display:inline}}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Lora';font-weight:600;font-size:27px;color:var(--ink);text-decoration:none;gap:12px}
+.brand img{width:44px;height:44px}
+.top a.link{font-size:15px;color:var(--terra7);text-decoration:none;font-weight:700;border:1.5px solid var(--terra7);border-radius:999px;padding:9px 20px;background:rgba(251,247,241,.7);transition:background .15s,color .15s} .top a.link:hover{background:var(--terra7);color:#fff}
+.hero{padding:130px 0 80px;background:linear-gradient(180deg,var(--paper),var(--cream))}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,58px);letter-spacing:-.01em;margin:18px 0 20px}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--sage7)}
+.hero .sub{font-size:19.5px;color:var(--muted);max-width:520px;margin:0 0 32px}
+.hero-img{position:relative}
+.stack{position:relative;aspect-ratio:1/1.05}
+.stack img{position:absolute;border-radius:5px;box-shadow:0 34px 60px -26px rgba(47,50,55,.6),0 2px 6px rgba(47,50,55,.12)}
+.stack .s1{width:60%;left:20%;top:2%;z-index:3} .stack .s2{width:44%;left:0;top:17%;transform:rotate(-7deg);z-index:2} .stack .s3{width:44%;right:0;top:17%;transform:rotate(7deg);z-index:2}
+.seal{position:absolute;left:-10px;bottom:6%;z-index:4;background:#fff;border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px -20px rgba(47,50,55,.4);max-width:270px;font-size:13.5px;line-height:1.4}
+.seal img{width:34px;height:34px;flex:none}
+/* faixa de fatos */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;background:var(--cream)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.facts b{display:block;font-family:'Lora';font-size:30px;color:var(--sage7);font-weight:600;line-height:1.1}
+.facts span{font-size:14px;color:var(--muted)}
+/* dores */
+.pains .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.pains img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;object-position:62% 50%}
+.pains h2{font-size:clamp(30px,3.4vw,42px);margin:14px 0 26px}
+.pains ul{list-style:none;padding:0;margin:0}
+.pains li{padding:16px 0 16px 40px;border-bottom:1px solid var(--line);position:relative;font-size:17.5px}
+.pains li:before{content:"";position:absolute;left:4px;top:23px;width:18px;height:18px;border-radius:50%;border:2px solid var(--rose5)}
+/* ponte */
+.bridge{position:relative;padding:0;min-height:560px;display:flex;align-items:flex-end;color:#fbf7f1;background:#8a5257 url(../sillas.jpg) center 40%/cover}
+.bridge:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(138,82,87,0) 25%,rgba(138,82,87,.88) 78%)}
+.bridge .wrap{position:relative;padding-bottom:72px;padding-top:180px}
+.bridge h2{font-size:clamp(30px,3.8vw,48px);max-width:760px}
+.bridge p{font-size:19px;max-width:640px;opacity:.95;margin:18px 0 0}
+/* por dentro */
+.inside{background:var(--paper)}
+.head{max-width:720px;margin:0 auto 52px;text-align:center}
+.head h2{font-size:clamp(30px,3.4vw,42px);margin:12px 0 14px}
+.head p{color:var(--muted);margin:0;font-size:18px}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:18px;background:#e9e1d6}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(251,247,241,.94);font-size:13.5px;padding:7px 13px;border-radius:999px;font-weight:500}
+.g1{grid-column:span 7;aspect-ratio:16/10} .g2{grid-column:span 5;aspect-ratio:auto}
+.g3,.g4,.g5{grid-column:span 4;aspect-ratio:4/3}
+.g2 img{object-position:50% 40%}
+/* carrossel */
+.car{position:relative}
+.track{display:flex;gap:22px;overflow-x:auto;padding:8px 4px 26px;scrollbar-width:none;-webkit-user-select:none;user-select:none} .track::-webkit-scrollbar{display:none}
+.pgi{aspect-ratio:1/1.414;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 22px 40px -24px rgba(47,50,55,.55),0 1px 3px rgba(47,50,55,.12);pointer-events:none} .pgi img{width:100%;height:100%;object-fit:cover;border-radius:0!important;box-shadow:none!important}
+.sl{flex:0 0 270px;margin:0}
+.zoom{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%}
+.sl img{width:100%;aspect-ratio:1/1.414;object-fit:cover;border-radius:6px;box-shadow:0 22px 40px -24px rgba(47,50,55,.55),0 1px 3px rgba(47,50,55,.12);transition:transform .2s}
+.zoom:hover img{transform:translateY(-3px)}
+.sl figcaption{font-size:14px;color:var(--muted);margin-top:14px;line-height:1.45} .sl figcaption b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.flip{position:relative;display:block;aspect-ratio:1/1.414;border-radius:6px;overflow:hidden;box-shadow:0 22px 40px -24px rgba(47,50,55,.55),0 1px 3px rgba(47,50,55,.12)}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;transition:opacity .35s}
+.flip .fp{opacity:0;background:#fff;object-fit:contain}
+.zoom:hover .fp,.zoom:focus-visible .fp,.sl.show .fp{opacity:1} .zoom:hover .fc,.sl.show .fc{opacity:0}
+.fl{position:absolute;left:10px;bottom:10px;background:rgba(47,50,55,.78);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;transition:opacity .2s} .zoom:hover .fl,.sl.show .fl{opacity:0}
+.nav{position:absolute;top:calc(50% - 40px);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 10px 24px -14px rgba(47,50,55,.5);z-index:2}
+.nav.prev{left:-20px} .nav.next{right:-20px}
+.hint{text-align:center;font-size:14px;color:var(--muted);margin-top:6px}
+#lb{border:0;padding:0;background:transparent;max-width:min(92vw,760px);max-height:94vh}
+#lb::backdrop{background:rgba(30,28,30,.82)}
+#lb img{max-height:90vh;width:auto;margin:0 auto;border-radius:6px}
+#lb button{position:fixed;top:14px;right:18px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}
+.ctaline{text-align:center;margin-top:44px}
+.ctaline small{display:block;margin-top:12px;color:var(--muted);font-size:14.5px}
+/* módulos com capa */
+.mwrap{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center}
+.mcv img{border-radius:5px;box-shadow:0 34px 60px -26px rgba(47,50,55,.55)}
+.mg2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+/* extras opcionais */
+.opt{background:var(--cream)}
+.xg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.xt{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.xt .cv{background:var(--paper);padding:22px 30px}
+.xt .cv img{border-radius:4px;box-shadow:0 18px 30px -18px rgba(47,50,55,.55)}
+.xb{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.xb h3{font-size:18.5px;margin:0 0 8px} .xb p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.xp{margin-top:auto;font-weight:700;color:var(--sage7);font-size:15px}
+/* capítulos */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px;display:flex;flex-direction:column}
+.cap-n{font-family:'Lora';font-size:34px;color:var(--sage5);line-height:1}
+.cap h3{font-size:21px;margin:12px 0 10px}
+.cap p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.cap .cap-f{margin-top:auto;padding-top:16px;color:var(--ink);font-size:14.5px;border-top:1px dashed var(--line);margin-top:18px}
+.cap-f span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra7);margin-bottom:2px}
+.method{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 44px}
+.method span{background:var(--sage1);color:var(--sage7);font-size:14.5px;padding:8px 16px;border-radius:999px;font-weight:500}
+/* bonus */
+.extras{background:var(--paper)}
+.ex{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.exc{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:grid;grid-template-columns:44% 56%}
+.exc img{height:100%;object-fit:cover}
+.exc div{padding:26px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage7);background:var(--sage1);padding:5px 10px;border-radius:999px}
+.exc h3{font-size:21px;margin:12px 0 8px}
+.exc p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+/* módulos e bônus */
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mod{background:#fff;border:1px solid var(--line);border-top:4px solid var(--rose5);border-radius:18px;padding:24px}
+.mod h3{font-size:20px;margin:12px 0 8px} .mod p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.bg4{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:18px}
+.bon{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:46% 54%}
+.bon .cv{background:var(--paper);padding:22px 26px;display:flex;align-items:center} .bon .cv img{width:100%} .bon .cv img{border-radius:4px;box-shadow:0 16px 28px -16px rgba(47,50,55,.55)} .bon>div:last-child{padding:22px}
+.bon h3{font-size:19.5px;margin:10px 0 6px} .bon p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.bt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.val{font-size:13px;color:var(--sage7);font-weight:700} .val s{color:var(--muted);font-weight:400}
+.kitc{grid-template-columns:230px 1fr;align-items:center} .kitc .cv{background:var(--paper);padding:20px;height:100%;display:flex;align-items:center} .kitc .cv img{border-radius:4px;box-shadow:0 16px 28px -16px rgba(47,50,55,.55);height:auto}
+/* base + revisão */
+.basis .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.basis img{border-radius:20px;aspect-ratio:5/4;object-fit:cover}
+.basis h2{font-size:clamp(28px,3.2vw,40px);margin:12px 0 18px}
+.basis p{color:var(--muted)}
+.note{display:flex;gap:14px;align-items:flex-start;background:var(--sage1);border-radius:16px;padding:18px 20px;margin-top:26px;font-size:15.5px;color:var(--sage7)}
+.note img{width:30px;height:30px;flex:none;margin-top:2px}
+/* preço */
+.price{background:linear-gradient(180deg,var(--cream),var(--rose2))}
+.pcard{max-width:980px;margin:0 auto;background:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 40px 90px -50px rgba(138,82,87,.6)}
+.pcard .pi{background:linear-gradient(160deg,var(--rose2),#e7c3bc);display:flex;align-items:center;justify-content:center;padding:40px 30px;min-height:420px} .pcard .pi .stack{width:100%;max-width:400px}
+.pcard .pb{padding:44px 42px}
+.pcard h2{font-size:30px;margin:10px 0 18px}
+.pcard ul{list-style:none;padding:0;margin:0 0 26px}
+.pcard li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--line);font-size:16px}
+.pcard li:before{content:"";position:absolute;left:2px;top:15px;width:14px;height:8px;border-left:2.5px solid var(--sage5);border-bottom:2.5px solid var(--sage5);transform:rotate(-45deg)}
+.old{font-size:15px;color:var(--muted);margin-bottom:6px} .old s{color:var(--rose8)}
+.amount{font-family:'Lora';font-size:52px;font-weight:600;line-height:1;color:var(--ink)}
+.amount small{font-family:'DM Sans';font-size:15px;font-weight:400;color:var(--muted);display:block;margin-top:8px}
+.pcard .btn{width:100%;justify-content:center;margin-top:24px}
+.guar{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:14.5px;color:var(--muted)}
+.guar b{color:var(--ink)}
+.local{font-size:14.5px;color:var(--sage7);background:var(--sage1);border-radius:12px;padding:10px 14px;margin-top:14px;display:none} .local.on{display:block} .fee{font-size:13.5px;color:var(--muted);margin-top:10px}
+.guar svg{width:34px;height:34px;flex:none}
+/* para quem */
+.who .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.who .box{border-radius:20px;padding:34px;background:#fff;border:1px solid var(--line)}
+.who .yes{border-top:5px solid var(--sage5)} .who .no{border-top:5px solid var(--rose5)}
+.who h3{font-size:23px;margin-bottom:14px}
+.who ul{margin:0;padding-left:20px} .who li{margin:8px 0;color:var(--muted)}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;font-family:'Lora';font-size:20px;font-weight:600;padding:16px 36px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:12px;font-family:'DM Sans';font-size:26px;color:var(--terra7);font-weight:400}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 18px;color:var(--muted)}
+/* final */
+.final{position:relative;color:#fbf7f1;text-align:center;padding:150px 0 120px;background:#8a5257 url(../pareja-manos.jpg) center 35%/cover}
+.final:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,50,55,.15),rgba(138,82,87,.9) 70%)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(30px,4vw,50px);max-width:760px;margin:0 auto 18px}
+.final p{font-size:19px;max-width:560px;margin:0 auto 34px;opacity:.95}
+.final .btn{background:#fbf7f1;color:var(--rose8)}
+footer{padding:44px 0 110px;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+/* barra fixa no celular */
+.sticky{display:none}
+@media (max-width:880px){
+  section{padding:68px 0}
+  .hero{padding:104px 0 56px}
+  .hero .wrap,.pains .wrap,.basis .wrap,.who .wrap{grid-template-columns:1fr;gap:34px}
+  .hero-img{max-width:420px;margin:0 auto;width:100%}
+  .seal{left:0;bottom:0;max-width:250px}
+  .hero h1{margin-top:14px}
+  .sl{flex-basis:72%} .nav{display:none}
+  .mwrap{grid-template-columns:1fr} .mcv{max-width:240px;margin:0 auto} .mg2{grid-template-columns:1fr}
+  .xg{grid-template-columns:1fr 1fr;gap:14px} .xt .cv{padding:16px 22px} .xb{padding:14px} .xb h3{font-size:16px} .xb p{font-size:13.5px}
+  .bon,.kitc{grid-template-columns:150px 1fr!important} .bon .cv,.kitc .cv{padding:14px} .bon>div:last-child,.kitc>div:last-child{padding:16px 16px 16px 6px} .bon h3{font-size:17px} .bon p{font-size:14px} .bt .val{display:none}
+  .kitc .cv img,.exc .cv img{aspect-ratio:auto!important;height:auto!important} .kitc>div:last-child p{font-size:14px} .kitc h3{font-size:17px}
+  .pcard .pi{min-height:0;padding:30px 20px}
+  .facts .wrap{grid-template-columns:repeat(2,1fr);gap:20px}
+  .caps,.ex,.bg4{grid-template-columns:1fr} .mg{grid-template-columns:1fr} .bon,.kitc{grid-template-columns:1fr}
+  .exc{grid-template-columns:1fr} .exc img{aspect-ratio:16/9}
+  .gal{grid-template-columns:1fr 1fr} .g1{grid-column:span 2} .g2{grid-column:span 2;aspect-ratio:4/3} .g3,.g4{grid-column:span 1;aspect-ratio:1} .g5{grid-column:span 2}
+  .pcard{grid-template-columns:1fr} .pcard .pi{min-height:260px} .pcard .pb{padding:32px 24px}
+  .bridge{min-height:480px}
+  .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 22px;align-items:center;justify-content:space-between;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transform:translateY(120%);transition:transform .25s}
+  .sticky.on{transform:none}
+  .sticky b{font-family:'Lora';font-size:18px} .sticky span{font-size:12.5px;opacity:.8;display:block}
+  .sticky a{background:var(--terra7);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;font-size:15px}
+}
+.pill-dl{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sage5);color:var(--sage7);background:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill-dl svg{width:15px;height:15px}
+.hero h1.big{font-size:clamp(40px,5.4vw,66px);font-weight:700;line-height:1.04;letter-spacing:-.015em}
+.hero h1.big .num{color:var(--ink)} .hero h1.big em{font-style:normal;color:var(--sage7)}
+.mrows{display:grid;gap:64px}
+.mrow{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.mrow:nth-child(even) .mimg{order:2}
+.mimg img{width:100%;border-radius:20px;box-shadow:0 30px 60px -34px rgba(47,50,55,.55)}
+.mtag{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.mtag .no{background:var(--sage7);color:#fff;font-weight:700;border-radius:10px;padding:6px 11px;font-size:15px}
+.mtag .cnt{background:var(--sage1);color:var(--sage7);font-weight:700;border-radius:999px;padding:5px 13px;font-size:13.5px}
+.mrow h3{font-size:clamp(26px,3vw,34px);margin:0 0 8px}
+.mrow h3:after{content:'';display:block;width:56px;height:3px;background:var(--sage5);margin-top:12px;border-radius:2px}
+.mrow p{color:var(--muted);margin:0 0 16px;font-size:16.5px}
+.mrow ul{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.mrow li{display:flex;gap:9px;font-size:15px;line-height:1.35}
+.mrow li:before{content:'';flex:none;width:16px;height:16px;margin-top:2px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234f6b5a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E")}
+.mrow .more{display:inline-block;background:var(--sage1);color:var(--sage7);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700}
+@media(max-width:860px){.mrow{grid-template-columns:1fr;gap:22px} .mrow:nth-child(even) .mimg{order:0} .mrow ul{grid-template-columns:1fr} .mrows{gap:46px}}
+.kitfull{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px}
+.kitfull .kh{max-width:720px;margin-bottom:24px} .kitfull h3{font-size:24px;margin:10px 0 8px} .kitfull p{margin:0;color:var(--muted)}
+.kphoto{border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(47,50,55,.55);margin-bottom:26px;pointer-events:none} .kphoto img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 45%;display:block}
+.kg{display:grid;grid-template-columns:repeat(7,1fr);gap:16px} .kg figure{margin:0;pointer-events:none} .kg img{border-radius:6px;box-shadow:0 14px 26px -16px rgba(47,50,55,.5);aspect-ratio:1/1.414;object-fit:cover;width:100%} .kg figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.3} .kg figcaption b{display:block;color:var(--ink);font-size:13px} .kg .kbon figcaption b{color:var(--terra7)}
+.plans{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:stretch;margin-top:8px}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;display:flex;flex-direction:column}
+.plan.best{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),#c46f52,#e7b75a,#7f9c88,#c46f52) border-box;box-shadow:0 0 0 6px rgba(231,183,90,.14),0 0 46px -6px rgba(196,111,82,.45),0 34px 70px -34px rgba(154,79,52,.6);animation:spin 6s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg} @keyframes spin{to{--ang:360deg}} @media(prefers-reduced-motion:reduce){.plan.best{animation:none}}
+.pbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:4px 0 20px} .pbox.best{background:linear-gradient(135deg,#fdf3ea,#f8e9e3);border-color:#ecc9b7}
+.pbox .amount{margin:2px 0 10px} .once{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--sage7)} .pbox.best .once{border-color:#ecc9b7;color:var(--terra7)}
+.plan li.gift{list-style:none;margin-left:-20px;background:var(--sage1);border-radius:12px;padding:10px 12px;color:var(--sage7)}
+.plan h3{font-size:23px;margin:8px 0 18px} .plan ul{margin:0 0 22px;padding-left:20px;flex:1} .plan li{margin-bottom:8px;font-size:15.5px}
+.pimg{display:flex;justify-content:center;margin:0 0 22px} .pimg img{aspect-ratio:1/1.414;object-fit:cover;height:auto!important;width:30%;border-radius:5px;box-shadow:0 14px 26px -14px rgba(47,50,55,.55);margin:0 -4%} .pimg img:nth-child(2){position:relative;z-index:2;transform:translateY(-8px) scale(1.08)}
+.ribbon{position:absolute;top:-14px;left:30px;background:var(--terra7);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.amount.sm{font-size:40px} .plan .btn{justify-content:center} .btn.ghost{background:transparent;color:var(--terra7);border:2px solid var(--terra7);box-shadow:none} .btn.ghost:hover{background:var(--terra7);color:#fff}
+.price .fee,.price .guar{max-width:760px;margin:20px auto 0;text-align:center;justify-content:center}
+@media(max-width:860px){.plans{grid-template-columns:1fr} .plan.best{order:-1} .kg{grid-template-columns:repeat(4,1fr);gap:12px} .kitfull{padding:22px}}
+.kg{grid-template-columns:repeat(6,minmax(0,1fr))}.note2{background:#fff;border:1.5px dashed var(--terra4);border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:16px;line-height:1.55}.note2 b{display:block;color:var(--terra7);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}.note2 small{display:block;color:var(--muted);margin-top:8px;font-style:italic}
+@media(max-width:860px){.kg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.free{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--sage1);border-radius:16px;padding:18px 20px;margin:24px 0 0}.free div{flex:1 1 220px;font-size:15.5px;line-height:1.45;color:var(--ink)}.free b{display:block;font-size:17px}.free .btn{padding:14px 22px;font-size:15.5px;background:var(--sage7)}.trust a{color:var(--terra7);font-weight:700}
+.livepill{display:inline-flex;align-items:center;gap:8px;margin-left:8px;background:#fdf0d3;color:#6b4312;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none}.livepill i{width:8px;height:8px;border-radius:50%;background:#c46f52;animation:lp 1.8s ease-out infinite}@media(max-width:860px){.free{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--sage1);border-radius:16px;padding:18px 20px;margin:24px 0 0}.free div{flex:1 1 220px;font-size:15.5px;line-height:1.45;color:var(--ink)}.free b{display:block;font-size:17px}.free .btn{padding:14px 22px;font-size:15.5px;background:var(--sage7)}.trust a{color:var(--terra7);font-weight:700}
+.livepill{margin:10px 0 0}}
+.live{background:var(--sage7);color:#fff}.live h2{color:#fff}.live .lh{max-width:720px;margin:0 auto 34px;text-align:center}.live .lh p{color:#e6efe9;font-size:18px;margin:12px 0 0}
+.livetag{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.14);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}.livetag i{width:9px;height:9px;border-radius:50%;background:#e7b75a;animation:lp 1.8s ease-out infinite}
+@keyframes lp{0%{box-shadow:0 0 0 0 rgba(231,183,90,.7)}100%{box-shadow:0 0 0 12px rgba(231,183,90,0)}}@media(prefers-reduced-motion:reduce){.livetag i{animation:none}}
+.live .lg{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin:0 auto}.live .lc{background:#fff;color:var(--ink);border-radius:18px;padding:26px 28px}.live .lc.next{background:#fdf3ea}
+.live .lt{display:inline-block;background:var(--sage1);color:var(--sage7);font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px}.live .next .lt{background:#f3d9b0;color:#6b4312}.live h3{font-size:21px;margin:12px 0 12px}
+.live ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.live li{padding-left:24px;position:relative;font-size:15.5px}.live li:before{content:'+';position:absolute;left:0;top:-1px;font-weight:700;color:var(--terra7)}
+.live .ln{text-align:center;color:#d5e2da;font-size:14px;max-width:640px;margin:22px auto 0}
+@media(max-width:860px){.live .lg{grid-template-columns:1fr}}
+.from{margin:14px 0 0;font-size:15.5px;color:var(--muted)}.from b{color:var(--ink)}
+.spot .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}.spot .spi img{width:100%;border-radius:12px;box-shadow:0 30px 60px -30px rgba(47,50,55,.5);pointer-events:none}
+.spot p{color:var(--muted);margin:10px 0 18px}.spot .zoom{width:100%;border-radius:12px;box-shadow:0 18px 40px -22px rgba(47,50,55,.5);margin:0 0 20px;pointer-events:none}
+.spot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.spot li{padding-left:28px;position:relative}.spot li:before{content:'';position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid var(--sage7);border-bottom:2.5px solid var(--sage7);transform:rotate(-45deg)}
+.capd{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 26px;margin:0 0 10px}.capd summary{padding:20px 0;font-weight:700;font-size:18px;cursor:pointer}.capd .caps{padding-bottom:26px}
+@media(max-width:860px){.spot .wrap{grid-template-columns:1fr;gap:26px}.spot .spi{max-width:300px;margin:0 auto}.capd{padding:0 16px}}
+
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mkc{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:120px 1fr}
+.mkc .cv{background:var(--paper);padding:16px;display:flex;align-items:flex-start}
+.mkc .cv img{border-radius:4px;box-shadow:0 14px 26px -16px rgba(47,50,55,.55);aspect-ratio:1/1.414;object-fit:cover}
+.mkc>div:last-child{padding:18px 18px 16px}
+.mkc h3{font-size:19px;margin:8px 0 8px}
+.mkc ol{margin:0;padding-left:18px;font-size:14px;color:var(--muted);line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.step b{font-family:'Lora';font-size:30px;color:var(--sage5);display:block;line-height:1}
+.step h3{font-size:20px;margin:10px 0 8px}.step p{margin:0;color:var(--muted);font-size:15.5px}
+.upg{max-width:860px;margin:34px auto 0;background:var(--sage1);border-radius:18px;padding:22px 26px;display:flex;gap:18px;align-items:center;color:var(--sage7)}
+.upg p{margin:0;font-size:15.5px}.upg a{color:var(--terra7);font-weight:700}
+.solo{max-width:560px;margin:0 auto}
+@media(max-width:880px){.mk,.steps{grid-template-columns:1fr}.upg{flex-direction:column;align-items:flex-start}}
+/* páginas de oferta */
+.obar{background:var(--sage7);color:#fff;text-align:center;font-size:14.5px;padding:12px 16px;font-weight:500}
+.ohero{padding:56px 0 30px;text-align:center;background:linear-gradient(180deg,var(--paper),var(--cream))}
+.ohero h1{font-size:clamp(30px,4vw,46px);max-width:820px;margin:14px auto 16px}
+.ohero p{color:var(--muted);font-size:18.5px;max-width:640px;margin:0 auto}
+.og{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+.og.two{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
+.obox{max-width:620px;margin:36px auto 0;background:#fff;border:2px solid var(--terra7);border-radius:22px;padding:30px;text-align:center;box-shadow:0 30px 60px -34px rgba(154,79,52,.5)}
+.obox .old{font-size:16px}.obox .amount{font-size:48px}
+.obox .note2{font-size:14px;color:var(--muted);margin:14px 0 0}
+.cakto-slot{margin-top:22px}
+.cakto-slot button,.cakto-slot a{font-family:'DM Sans',system-ui,sans-serif!important}
+.pending{background:var(--rose2);color:var(--rose8);border-radius:12px;padding:14px;font-size:14px}
+/* popup de saída */
+#xp{border:0;padding:0;border-radius:22px;max-width:min(92vw,520px);background:var(--cream);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+#xp::backdrop{background:rgba(30,28,30,.7)}
+#xp .xin{padding:30px 30px 26px;text-align:center}
+#xp img{width:120px;margin:0 auto 14px;border-radius:4px;box-shadow:0 16px 30px -16px rgba(47,50,55,.6)}
+#xp h2{font-size:26px;margin:6px 0 10px}#xp p{color:var(--muted);margin:0 0 16px;font-size:15.5px}
+#xp form{display:flex;flex-direction:column;gap:10px}
+#xp input{font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;text-align:center}
+#xp .btn{justify-content:center;width:100%;border:0;cursor:pointer;font-family:inherit}
+#xp small{display:block;color:var(--muted);font-size:12.5px;margin-top:12px;line-height:1.45}
+#xp .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;color:var(--muted);cursor:pointer}
+#xp .ok{display:none}#xp.done .ok{display:block}#xp.done form{display:none}
+.kg{grid-template-columns:repeat(6,minmax(0,1fr))}.note2{background:#fff;border:1.5px dashed var(--terra4);border-radius:14px;padding:18px 22px;margin:0 0 22px;font-size:16px;line-height:1.55}.note2 b{display:block;color:var(--terra7);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}.note2 small{display:block;color:var(--muted);margin-top:8px;font-style:italic}
+@media(max-width:860px){.kg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.from{margin:14px 0 0;font-size:15.5px;color:var(--muted)}.from b{color:var(--ink)}
+.spot .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}.spot .spi img{width:100%;border-radius:12px;box-shadow:0 30px 60px -30px rgba(47,50,55,.5);pointer-events:none}
+.spot p{color:var(--muted);margin:10px 0 18px}.spot .zoom{width:100%;border-radius:12px;box-shadow:0 18px 40px -22px rgba(47,50,55,.5);margin:0 0 20px;pointer-events:none}
+.spot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.spot li{padding-left:28px;position:relative}.spot li:before{content:'';position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2.5px solid var(--sage7);border-bottom:2.5px solid var(--sage7);transform:rotate(-45deg)}
+.capd{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 26px;margin:0 0 10px}.capd summary{padding:20px 0;font-weight:700;font-size:18px;cursor:pointer}.capd .caps{padding-bottom:26px}
+@media(max-width:860px){.spot .wrap{grid-template-columns:1fr;gap:26px}.spot .spi{max-width:300px;margin:0 auto}.capd{padding:0 16px}}
+.live{background:var(--sage7);color:#fff}.live h2{color:#fff}.live .lh{max-width:720px;margin:0 auto 34px;text-align:center}.live .lh p{color:#e6efe9;font-size:18px;margin:12px 0 0}
+.livetag{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.14);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}.livetag i{width:9px;height:9px;border-radius:50%;background:#e7b75a;animation:lp 1.8s ease-out infinite}
+@keyframes lp{0%{box-shadow:0 0 0 0 rgba(231,183,90,.7)}100%{box-shadow:0 0 0 12px rgba(231,183,90,0)}}@media(prefers-reduced-motion:reduce){.livetag i{animation:none}}
+.live .lg{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin:0 auto}.live .lc{background:#fff;color:var(--ink);border-radius:18px;padding:26px 28px}.live .lc.next{background:#fdf3ea}
+.live .lt{display:inline-block;background:var(--sage1);color:var(--sage7);font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px}.live .next .lt{background:#f3d9b0;color:#6b4312}.live h3{font-size:21px;margin:12px 0 12px}
+.live ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.live li{padding-left:24px;position:relative;font-size:15.5px}.live li:before{content:'+';position:absolute;left:0;top:-1px;font-weight:700;color:var(--terra7)}
+.live .ln{text-align:center;color:#d5e2da;font-size:14px;max-width:640px;margin:22px auto 0}
+@media(max-width:860px){.live .lg{grid-template-columns:1fr}}
+.free{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--sage1);border-radius:16px;padding:18px 20px;margin:24px 0 0}.free div{flex:1 1 220px;font-size:15.5px;line-height:1.45;color:var(--ink)}.free b{display:block;font-size:17px}.free .btn{padding:14px 22px;font-size:15.5px;background:var(--sage7)}.trust a{color:var(--terra7);font-weight:700}
+.livepill{display:inline-flex;align-items:center;gap:8px;margin-left:8px;background:#fdf0d3;color:#6b4312;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none}.livepill i{width:8px;height:8px;border-radius:50%;background:#c46f52;animation:lp 1.8s ease-out infinite}@media(max-width:860px){.free{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--sage1);border-radius:16px;padding:18px 20px;margin:24px 0 0}.free div{flex:1 1 220px;font-size:15.5px;line-height:1.45;color:var(--ink)}.free b{display:block;font-size:17px}.free .btn{padding:14px 22px;font-size:15.5px;background:var(--sage7)}.trust a{color:var(--terra7);font-weight:700}
+.livepill{margin:10px 0 0}}
+
+.pt0{max-width:1040px;margin:0 auto;padding:120px 24px 80px}.pt0 h1{font-size:clamp(30px,4.4vw,46px);margin:0 0 12px}.pt0 .sub{font-size:18px;color:var(--muted);max-width:640px;margin:0 0 34px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}.fs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin:0 0 16px}
+.fs h2{font-size:21px;margin:0 0 10px}.fs p{margin:0 0 12px;color:var(--muted);font-size:15.5px}.fs input[type=text],.fs textarea,.fs select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}.fs textarea{min-height:110px;resize:vertical}
+.pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pick label{background:var(--sage7);color:#fff;font-weight:700;border-radius:999px;padding:13px 22px;cursor:pointer;font-size:15.5px}.pick input{position:absolute;opacity:0;width:1px;height:1px}.pick input:focus-visible+span{outline:3px solid var(--terra4);outline-offset:4px;border-radius:999px}.pick small{color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
+.lnk{border:0;background:none;color:var(--terra7);font:inherit;font-size:14.5px;text-decoration:underline;cursor:pointer;padding:6px 0}
+#go,.send{border:0;cursor:pointer;font-family:inherit}#go:disabled,.send:disabled{opacity:.6}#msg{min-height:24px;margin:14px 0 0;font-size:15.5px;color:var(--sage7);font-weight:500}#msg.bad{color:var(--rose8)}
+#res{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}#res li{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}#res span{overflow-wrap:anywhere}#res .dl{padding:11px 18px;font-size:14.5px;flex:none}#res em{color:var(--rose8);font-style:normal;font-size:14px;flex:0 1 50%}
+.pv{position:sticky;top:90px}.pv .pap{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(47,50,55,.5)}.pv .pap>img.b{display:block;width:100%}
+.pv #pvl{position:absolute;right:6.6%;top:23.9%;width:12.1%;height:3.2%;object-fit:contain;object-position:right center}.pv #pvl[hidden]{display:none}.pv #pvn{position:absolute;left:45%;right:10%;bottom:2.3%;text-align:center;font-size:clamp(7px,1vw,10px);color:#213}.pv #pvn.off{color:#9a9a9a}.pv p{font-size:14px;color:var(--muted);margin:12px 0 0;text-align:center}
+.stars{border:0;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}.stars label{cursor:pointer}.stars input{position:absolute;opacity:0}.stars span{display:inline-block;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:16px;background:#fff}.stars input:checked+span{background:var(--sage7);border-color:var(--sage7);color:#fff}.stars input:focus-visible+span{outline:3px solid var(--terra4)}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45}.ck input{margin-top:4px;width:18px;height:18px;flex:none}.fs label.l{display:block;font-weight:700;margin:0 0 8px}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:28px}.pv{position:static;max-width:320px;margin:0 auto;order:2}.fs{padding:20px}.pv #pvn{font-size:7px}}
+
+.bq{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #3f705d;border-radius:16px;padding:6px 8px 6px 18px;margin:22px 0 12px}
+.bq:focus-within{box-shadow:0 0 0 4px rgba(63,112,93,.18)}
+.bq svg{flex:none}.bq input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;padding:13px 0;background:none;color:#1d3a30}
+.bq button{border:0;background:#eef3ee;color:#1d3a30;border-radius:10px;padding:11px 14px;font:inherit;font-size:15px;cursor:pointer}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.chs button{border:1px solid #cfdcd3;background:#fff;color:#2b4a3e;border-radius:99px;padding:10px 15px;min-height:44px;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.chs button:hover{border-color:#3f705d}
+.prv{font-size:14.5px;color:#5d6e66;margin:0 0 22px}
+.rk{background:#fbe9e3;border:1px solid #d9836a;border-radius:14px;padding:18px 20px;margin:0 0 18px;color:#5b2414}.rk h2{font-size:20px;margin:0 0 6px;color:#7d2f1a}.rk p{margin:0 0 6px}
+.lt{font-size:16px;color:#46594f;margin:0 0 12px}
+.rs{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rs li{background:#fff;border:1px solid #dfe5dc;border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:58px 1fr;gap:16px;margin:0}
+.rs .cd{background:#e9b65a;color:#1d3a30;font-weight:700;border-radius:12px;height:44px;display:grid;place-items:center;font-size:18px}
+.rs h3{margin:0 0 2px;font-size:20px;line-height:1.25}.rs .mo{font-size:14.5px;color:#5d6e66;margin:0 0 8px}.rs p{margin:0 0 6px;font-size:16.5px}.rs .cu{color:#8c3b22;font-size:15.5px;margin:0}
+.md{margin:34px 0 0}.md h2{font-size:22px;margin:0 0 14px}.md .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:8px}.md .g button{border:1px solid #cfdcd3;background:#fff;border-radius:12px;padding:12px 14px;min-height:44px;text-align:left;font:inherit;font-size:15.5px;color:#1d3a30;cursor:pointer}.md .g button[aria-pressed=true]{background:#3f705d;color:#fff;border-color:#3f705d}
+@media(max-width:560px){.rs li{grid-template-columns:1fr;gap:10px}.rs .cd{width:58px;height:36px}.bq{padding-left:14px}.bq input{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top" style="top:0"><div class="wrap"><a class="brand" href="../"><img src="../logo.svg" alt="">Sesión Clara</a></div></header>
+<main class="pt0" style="max-width:820px"><h1>¿Qué trae tu paciente hoy?</h1><p class="sub">Escribe la frase o el tema y te decimos con qué ficha del Kit empezar.</p>
+<label class="bq"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3f705d" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="q" type="text" autocomplete="off" maxlength="160" placeholder="Por ejemplo: duerme mal" aria-label="Frase o tema de tu paciente"><button type="button" id="cl">Borrar</button></label>
+<div class="chs"><button type="button">No puedo parar la cabeza</button><button type="button">No tiene ganas de nada</button><button type="button">Explota y después se arrepiente</button><button type="button">Ya debería estar mejor</button><button type="button">Dice que sí a todo</button><button type="button">Siempre llega tarde</button></div>
+<p class="prv">Lo que escribes no se guarda ni se envía. Aun así, no pongas nombres ni datos de tus pacientes.</p>
+<div class="rk" id="rk" role="alert" hidden><h2>Antes de elegir una ficha</h2><p>Lo que escribiste puede indicar riesgo. Pregunta de forma directa, evalúa y sigue el protocolo de tu país.</p><p>Si hay peligro inmediato, contacta a los servicios de emergencia. Las fichas vienen después.</p></div>
+<p class="lt" id="lt" role="status"></p><ul class="rs" id="rs"></ul>
+<section class="md"><h2>O mira por tema</h2><div class="g" id="mg"></div></section>
+<p class="prv" style="margin-top:30px">Son puntos de partida, no recetas: tú decides qué sirve para cada persona. Lee siempre la nota Para ti de la ficha.</p></main><footer><div class="wrap"><span>© 2026 Sesión Clara · Material de apoyo para psicólogos</span></div></footer>
+<script>
+const D=[{"c": "A1", "t": "Qué es la ansiedad", "m": "Módulo 1 · Ansiedad", "p": 3, "u": "Psicoeducación para las primeras sesiones. Léela junto con tu paciente y deja que marque lo que reconoce.", "q": "Normalizar no es minimizar; valida antes de explicar.", "k": "falta el aire, corazon acelerado, palpitaciones, mareo, creo que me va a pasar algo, ansiedad, ansioso, nervios, panico, ataque, sintomas en el cuerpo"}, {"c": "A2", "t": "Registro de momentos de ansiedad", "m": "Módulo 1 · Ansiedad", "p": 4, "u": "Ayuda a identificar disparadores y patrones. Pide completar 3 a 5 registros entre sesiones.", "q": "Si el registro aumenta la ansiedad, reduce la frecuencia.", "k": "no se que me la dispara, disparadores, registro de ansiedad, cuando me pongo ansioso, llevar registro, patrones"}, {"c": "A3", "t": "Mi termómetro de la ansiedad", "m": "Módulo 1 · Ansiedad", "p": 5, "u": "Ayuda a reconocer los niveles de activación y a actuar antes de llegar al máximo.", "q": "", "k": "nivel de ansiedad, escala, termometro, medir ansiedad, de cero a diez, siempre al maximo"}, {"c": "A4", "t": "Volver al presente: respiración y anclaje", "m": "Módulo 1 · Ansiedad", "p": 6, "u": "Técnicas de regulación para usar en el momento. Practícalas primero en sesión, con calma, para que estén disponibles cuando hagan falta.", "q": "", "k": "respirar, respiracion, calmarse, tecnica rapida, anclaje, 5 4 3 2 1, grounding, bajar la ansiedad, me falta el aire"}, {"c": "A5", "t": "Pensamientos que asustan: registro y otra mirada", "m": "Módulo 1 · Ansiedad", "p": 7, "u": "Trabajo con pensamientos automáticos. Úsala después de haber practicado la observación (A2).", "q": "No se trata de \"pensar positivo\", sino de encontrar una mirada más completa.", "k": "pensamientos catastroficos, piensa lo peor, algo malo va a pasar, miedo, pensamientos que asustan, pensamientos automaticos, reestructuracion"}, {"c": "A6", "t": "Mi escalera de pequeños pasos", "m": "Módulo 1 · Ansiedad", "p": 8, "u": "Planificación de exposición gradual. Constrúyela en sesión y acompaña cada paso.", "q": "Avanzar solo cuando el escalón anterior se volvió manejable; nunca forzar.", "k": "evita, evitar lugares, no sale de casa, dejo de ir, exposicion, fobia, miedo a manejar, miedo a hablar en publico, transporte, avion"}, {"c": "A7", "t": "Mi plan para los momentos difíciles", "m": "Módulo 1 · Ansiedad", "p": 9, "u": "Plan personal para momentos de ansiedad intensa.", "q": "Si hay riesgo de suicidio o de lesión, usa además un plan de seguridad específico y los recursos de emergencia de tu país.", "k": "crisis de ansiedad, plan de crisis, momentos dificiles, que hago cuando me da"}, {"c": "A8", "t": "El tiempo de preocupación", "m": "Módulo 1 · Ansiedad", "p": 10, "u": "Técnica de postergación de la preocupación, útil cuando el paciente da vueltas a los mismos temas durante todo el día.", "q": "", "k": "no puede parar la cabeza, rumia, preocupacion, da vueltas, pensar demasiado, sobrepensar, no deja de pensar por la noche"}, {"c": "E1", "t": "Qué le pasa al ánimo", "m": "Módulo 2 · Estado de ánimo", "p": 3, "u": "Psicoeducación para las primeras sesiones. Ayuda a que el paciente entienda el círculo de la inactividad sin culparse.", "q": "Esta ficha no es un diagnóstico; úsala como punto de partida para conversar.", "k": "desanimado, animo bajo, sin ganas, no tiene ganas de nada, depresion, deprimido, inactividad, apatia, se queda en la cama"}, {"c": "E2", "t": "Registro diario de mi ánimo", "m": "Módulo 2 · Estado de ánimo", "p": 4, "u": "Ayuda a ver que el ánimo cambia a lo largo de la semana y qué actividades lo acompañan.", "q": "", "k": "registro de animo, todos los dias son iguales, animo cambia, seguimiento del animo"}, {"c": "E3", "t": "Cosas que me hacían (o me hacen) bien", "m": "Módulo 2 · Estado de ánimo", "p": 5, "u": "Base para la activación conductual. Explora actividades de placer y de logro, también las que el paciente dejó de hacer.", "q": "Evita listas idealizadas; busca actividades concretas y posibles hoy.", "k": "no disfruta, nada le gusta, dejo de hacer cosas, placer, actividades agradables, hobbies, sin ganas"}, {"c": "E4", "t": "Mi semana en pequeños pasos", "m": "Módulo 2 · Estado de ánimo", "p": 6, "u": "Programación de actividades. Planifiquen juntos actividades pequeñas y concretas (día, hora, duración).", "q": "Empieza con menos de lo que el paciente cree que puede hacer; el objetivo es que la semana termine con logros, no con culpa.", "k": "no hace nada, activacion conductual, planificar la semana, actividades pequeñas, levantarse, moverse"}, {"c": "E5", "t": "Pensamientos que pesan", "m": "Módulo 2 · Estado de ánimo", "p": 7, "u": "Registro de pensamientos asociados al ánimo bajo (autocrítica, desesperanza, generalización).", "q": "Si aparecen pensamientos de muerte, explóralos en sesión y evalúa el riesgo.", "k": "todo me sale mal, pensamientos negativos, desesperanza, pesimismo, no va a mejorar, pensamientos que pesan"}, {"c": "E6", "t": "Mi red de apoyo", "m": "Módulo 2 · Estado de ánimo", "p": 8, "u": "El aislamiento mantiene el ánimo bajo. Esta ficha ayuda a mapear vínculos disponibles y a planificar un contacto concreto.", "q": "Respeta el ritmo; empezar por un mensaje ya es un paso.", "k": "se siente solo, se siente sola, me siento solo, me siento sola, esta solo, esta sola, sola, soledad, aislado, se alejo de todos, sin amigos, red de apoyo, aislamiento"}, {"c": "E7", "t": "Sueño y rutina", "m": "Módulo 2 · Estado de ánimo", "p": 9, "u": "Higiene del sueño y estructura diaria, dos pilares que el ánimo bajo suele desordenar.", "q": "Si hay insomnio persistente o hipersomnia marcada, considera una evaluación médica.", "k": "dormir, duerme mal, insomnio, no puede dormir, sueño, despertarse, rutina de sueño, acostarse tarde"}, {"c": "E8", "t": "Mi plan de cuidado", "m": "Módulo 2 · Estado de ánimo", "p": 10, "u": "Plan personal para los días más difíciles. Complétalo en sesión, con las palabras del paciente, y pide que lo tenga a mano.", "q": "Si hay riesgo de suicidio, este plan no basta: usa un plan de seguridad específico y los recursos de emergencia de tu país.", "k": "dias malos, plan de cuidado, recaida, dias dificiles"}, {"c": "R1", "t": "Para qué sirven las emociones", "m": "Módulo 3 · Regulación emocional", "p": 3, "u": "Psicoeducación de base. Ayuda a que el paciente deje de ver sus emociones como enemigas.", "q": "Valida la experiencia antes de explicar; nadie se regula mejor sintiéndose corregido.", "k": "por que siento esto, para que sirven las emociones, psicoeducacion emociones, no quiero sentir, no quiere sentir"}, {"c": "R2", "t": "Ponerle nombre a lo que siento", "m": "Módulo 3 · Regulación emocional", "p": 4, "u": "Amplía el vocabulario emocional. Nombrar con precisión reduce la intensidad y facilita pedir lo que se necesita.", "q": "", "k": "no se lo que siento, no sabe lo que siente, nombrar emociones, solo dice mal, vocabulario emocional, alexitimia"}, {"c": "R3", "t": "La onda emocional", "m": "Módulo 3 · Regulación emocional", "p": 5, "u": "Enseña que las emociones intensas suben, llegan a un pico y bajan si no se alimentan.", "q": "", "k": "me da miedo sentir tanto, emocion intensa, no voy a poder parar, ola, intensidad, impulsos, impulsivo"}, {"c": "R4", "t": "Pausa antes de reaccionar", "m": "Módulo 3 · Regulación emocional", "p": 6, "u": "Secuencia breve para interrumpir respuestas automáticas.", "q": "", "k": "exploto, explota, enojo, ira, rabia, reacciona y se arrepiente, grita, impulsivo, pausa, controlar el enojo"}, {"c": "R5", "t": "Registro de emociones intensas", "m": "Módulo 3 · Regulación emocional", "p": 7, "u": "Ayuda a identificar disparadores, impulsos y consecuencias.", "q": "Si aparecen conductas de daño, explóralas en sesión con calma y evalúa el riesgo.", "k": "registro de emociones, disparadores de enojo, episodios intensos, cadena"}, {"c": "R6", "t": "Validar lo que siento", "m": "Módulo 3 · Regulación emocional", "p": 8, "u": "Trabajo de autovalidación. Muchas personas se critican por sentir; validar no significa estar de acuerdo con cada reacción, sino reconocer que la emoción tiene sentido en su contexto.", "q": "", "k": "no deberia sentirme asi, invalidar, culpa por sentir, validar, se critica por llorar, llorar, llora, llora todo el tiempo"}, {"c": "R7", "t": "Mi caja de herramientas de calma", "m": "Módulo 3 · Regulación emocional", "p": 9, "u": "Construye junto al paciente un repertorio personal y concreto.", "q": "", "k": "calmarse, caja de herramientas, recursos de calma, estrategias, autocuidado"}, {"c": "R8", "t": "Plan para emociones muy intensas", "m": "Módulo 3 · Regulación emocional", "p": 10, "u": "Plan personal para los momentos de mayor desborde.", "q": "Si hay autolesiones, ideas de suicidio o riesgo para otros, este plan no basta: usa un plan de seguridad específico, evalúa el riesgo y deriva cuando corresponda.", "k": "desborde, desbordado, plan emociones intensas, crisis emocional"}, {"c": "C1", "t": "Cómo me hablo por dentro", "m": "Módulo 4 · Autoestima", "p": 3, "u": "Psicoeducación sobre el diálogo interno. Introduce la idea de que la autocrítica es un hábito aprendido, no una verdad.", "q": "No busques eliminar la crítica de golpe; el objetivo es sumar una voz más amable y realista.", "k": "soy un desastre, autocritica, se habla mal, voz critica, autoestima baja, perfeccionismo, perfeccionista, exigente"}, {"c": "C2", "t": "Registro de mi voz crítica", "m": "Módulo 4 · Autoestima", "p": 4, "u": "Ayuda a observar la frecuencia y el impacto de la autocrítica y a ensayar una respuesta compasiva.", "q": "", "k": "registro autocritica, se insulta, voz amiga, se castiga por errores"}, {"c": "C3", "t": "Logros que suelo olvidar", "m": "Módulo 4 · Autoestima", "p": 5, "u": "La autoestima baja tiende a borrar los logros. Esta ficha construye un inventario concreto.", "q": "Incluye logros \"pequeños\" y esfuerzos, no solo resultados.", "k": "no reconoce logros, sindrome del impostor, impostor, no logre nada, logros"}, {"c": "C4", "t": "Lo que es importante para mí", "m": "Módulo 4 · Autoestima", "p": 6, "u": "Trabajo con valores personales. Ayuda a basar la autoestima en lo que la persona elige vivir, no solo en resultados o en la mirada de otros.", "q": "", "k": "no se que quiero, no sabe lo que quiere, valores, sentido, rumbo, decision, cambio de carrera, perdido"}, {"c": "C5", "t": "Una carta compasiva para mí", "m": "Módulo 4 · Autoestima", "p": 7, "u": "Ejercicio de escritura autocompasiva. Puede movilizar emociones intensas: anticípalo y revisa la experiencia en sesión.", "q": "Si el paciente no logra escribirla, empiecen juntos con una frase.", "k": "autocompasion, carta, culpa, perdonarse, tratarse con cariño"}, {"c": "C6", "t": "Poner límites y decir que no", "m": "Módulo 4 · Autoestima", "p": 8, "u": "Asertividad básica. La dificultad para decir que no suele ir de la mano de una autoestima frágil.", "q": "", "k": "dice que si a todo, no puede decir que no, limites, asertividad, complacer, complaciente"}, {"c": "C7", "t": "Mis fortalezas", "m": "Módulo 4 · Autoestima", "p": 9, "u": "Inventario de fortalezas personales con evidencia concreta.", "q": "", "k": "no sirvo para nada, fortalezas, inseguridad, inseguro, comparacion, se compara"}, {"c": "C8", "t": "Mi diario de gentileza", "m": "Módulo 4 · Autoestima", "p": 10, "u": "Registro breve para entrenar la mirada hacia lo que sí funciona.", "q": "", "k": "gratitud, diario, cosas buenas del dia, gentileza, habito diario"}, {"c": "B1", "t": "Señales de estrés", "m": "Módulo 5 · Estrés y burnout", "p": 3, "u": "Psicoeducación y detección. Ayuda al paciente a reconocer sus señales tempranas.", "q": "Síntomas físicos persistentes requieren evaluación médica; no los atribuyas solo al estrés.", "k": "estres, estresado, señales, agotado aunque descanse, tension, dolor de cabeza, burnout"}, {"c": "B2", "t": "Mi mapa de cargas", "m": "Módulo 5 · Estrés y burnout", "p": 4, "u": "Ayuda a hacer visible todo lo que la persona sostiene y a separar lo que puede cambiar de lo que no.", "q": "", "k": "no llega a todo, sobrecargado, cargas, carga mental, cuidador, muchas responsabilidades, madre agotada"}, {"c": "B3", "t": "Lo que me gasta y lo que me recarga", "m": "Módulo 5 · Estrés y burnout", "p": 5, "u": "Balance de energía. Ayuda a ver si las actividades que recargan tienen espacio real en la semana.", "q": "", "k": "sin energia, energia, cansancio, recargar, cansado, agotamiento"}, {"c": "B4", "t": "Mis prioridades de la semana", "m": "Módulo 5 · Estrés y burnout", "p": 6, "u": "Organización de tareas según importancia y urgencia.", "q": "El objetivo no es hacer más, sino elegir mejor.", "k": "todo es urgente, prioridades, organizar la semana, desorganizado, muchas tareas"}, {"c": "B5", "t": "Pausas en mi día", "m": "Módulo 5 · Estrés y burnout", "p": 7, "u": "Planificación de micro-pausas. Las pausas cortas y frecuentes previenen más desgaste que un descanso largo y lejano.", "q": "", "k": "no para ni para comer, pausas, descanso, descansos"}, {"c": "B6", "t": "Límites en el trabajo", "m": "Módulo 5 · Estrés y burnout", "p": 8, "u": "Trabajo sobre límites laborales concretos (horarios, disponibilidad, carga).", "q": "Considera el contexto laboral real del paciente; algunos límites tienen costos que hay que evaluar juntos.", "k": "me escriben a cualquier hora, jefe, limites en el trabajo, trabajo, horario, acoso de mensajes"}, {"c": "B7", "t": "Desconectar al terminar el día", "m": "Módulo 5 · Estrés y burnout", "p": 9, "u": "Ritual de transición entre trabajo y descanso. Especialmente útil en trabajo remoto, donde el lugar de trabajo y el de descanso son el mismo.", "q": "", "k": "desconectar, no puede dejar de pensar en el trabajo, trabajo remoto, home office, terminar el dia"}, {"c": "B8", "t": "Mi plan de recuperación", "m": "Módulo 5 · Estrés y burnout", "p": 10, "u": "Plan para los períodos de mayor carga. Complétalo en sesión.", "q": "Si hay consumo problemático de alcohol u otras sustancias, ideas de muerte o un agotamiento que impide la vida diaria, evalúa y deriva a un médico, a un psiquiatra o a un servicio especializado.", "k": "burnout, recuperacion, plan de recuperacion, renunciar, baja laboral"}, {"c": "P1", "t": "Guion de la primera sesión", "m": "Módulo 6 · Primera sesión y encuadre", "p": 3, "u": "Estructura de referencia para una primera sesión individual de unos 50 minutos.", "q": "", "k": "primera sesion, primera consulta, que pregunto, paciente nuevo, empezar terapia, entrevista inicial"}, {"c": "P2", "t": "Ficha de anamnesis", "m": "Módulo 6 · Primera sesión y encuadre", "p": 4, "u": "Registro de datos iniciales. Puedes completarla durante la primera y la segunda sesión.", "q": "", "k": "anamnesis, historia clinica, datos del paciente, antecedentes"}, {"c": "P3", "t": "Consentimiento informado (modelo)", "m": "Módulo 6 · Primera sesión y encuadre", "p": 5, "u": "Modelo de referencia. Revísalo y adáptalo a la ley y al código de ética de tu país antes de usarlo; no es asesoría legal.", "q": "", "k": "consentimiento informado, consentimiento, confidencialidad, documento legal"}, {"c": "P4", "t": "Acuerdo de trabajo", "m": "Módulo 6 · Primera sesión y encuadre", "p": 6, "u": "Deja por escrito las condiciones prácticas del proceso.", "q": "", "k": "acuerdo, honorarios, cancelaciones, pagos, encuadre, falta a las sesiones, llega tarde a sesion"}, {"c": "P5", "t": "Objetivos terapéuticos", "m": "Módulo 6 · Primera sesión y encuadre", "p": 7, "u": "Convierte el motivo de consulta en objetivos observables.", "q": "Pocos objetivos claros funcionan mejor que muchos difusos.", "k": "objetivos, metas de terapia, no sabe que trabajar, plan de tratamiento"}, {"c": "P6", "t": "Registro de evolución por sesión", "m": "Módulo 6 · Primera sesión y encuadre", "p": 8, "u": "Nota breve de cada sesión. Te ayuda a ver el proceso completo, preparar supervisiones y revisar objetivos.", "q": "", "k": "evolucion, notas de sesion, registro de sesion, supervision"}, {"c": "P7", "t": "Revisión del proceso", "m": "Módulo 6 · Primera sesión y encuadre", "p": 9, "u": "Cuestionario para el paciente, a mitad de proceso o cada 8 a 10 sesiones.", "q": "", "k": "revision, avance, la terapia no avanza, estancado, evaluar el proceso"}, {"c": "P8", "t": "Cierre del proceso", "m": "Módulo 6 · Primera sesión y encuadre", "p": 10, "u": "Ficha para las últimas sesiones. Consolida lo aprendido y prepara al paciente para sostener los cambios.", "q": "Deja claro cómo volver a consultar si lo necesita.", "k": "alta, cierre, terminar terapia, despedida, fin del proceso"}, {"c": "T1", "t": "Cómo funciona mi atención", "m": "Módulo 7 · TDAH en adultos", "p": 3, "u": "Psicoeducación para adultos con diagnóstico de TDAH o en evaluación.", "q": "No es una prueba diagnóstica. Ansiedad, ánimo bajo, falta de sueño y consumo pueden parecerse: si no hay evaluación, deriva a quien pueda hacerla.", "k": "tdah, deficit de atencion, distraido, atencion, no se concentra, concentracion, hiperactivo"}, {"c": "T2", "t": "Dónde se me complica el día", "m": "Módulo 7 · TDAH en adultos", "p": 4, "u": "Mapa de dificultades por área para elegir por dónde empezar.", "q": "Pregunta también qué ya funciona; estas personas suelen llegar con una larga historia de críticas.", "k": "caos, areas dificiles, por donde empiezo tdah, desorden"}, {"c": "T3", "t": "Sacarlo de la cabeza", "m": "Módulo 7 · TDAH en adultos", "p": 5, "u": "Entrena a guardar los pendientes fuera de la memoria y a decidir qué va primero.", "q": "Si la lista queda muy larga, el paciente se bloquea; el límite de tres es parte del ejercicio.", "k": "se me olvida todo, olvidos, olvida, pendientes, memoria, lista de tareas"}, {"c": "T4", "t": "Partir la tarea en pasos", "m": "Módulo 7 · TDAH en adultos", "p": 6, "u": "Para tareas que el paciente evita porque \"son enormes\".", "q": "El primer paso tiene que ser tan pequeño que parezca ridículo; si no lo hace en la semana, no fue falta de ganas: el paso era grande.", "k": "empieza todo y no termina nada, tareas enormes, procrastina, procrastinar, deja todo para despues, dividir tareas"}, {"c": "T5", "t": "Arrancar cuando cuesta", "m": "Módulo 7 · TDAH en adultos", "p": 7, "u": "Repertorio para iniciar tareas. En el TDAH el problema suele estar en el arranque, no en saber qué hacer.", "q": "Distingue la dificultad para arrancar de la evitación por miedo o ánimo bajo: el abordaje cambia.", "k": "arrancar, le cuesta empezar, procrastinacion, motivacion, bloqueado"}, {"c": "T6", "t": "El tiempo que sí veo", "m": "Módulo 7 · TDAH en adultos", "p": 8, "u": "Muchas personas con TDAH perciben dos tiempos: \"ahora\" y \"no ahora\".", "q": "Es un experimento, no un examen de puntualidad.", "k": "siempre llega tarde, tiempo, calcula mal el tiempo, puntualidad, impuntual"}, {"c": "T7", "t": "Del reproche al ajuste", "m": "Módulo 7 · TDAH en adultos", "p": 9, "u": "Trabaja la autocrítica acumulada por años de \"si quisieras, podrías\".", "q": "No se trata de justificar todo; reparar con otros, cuando corresponde, también es parte.", "k": "reproche, flojo, vago, si quisieras podrias, culpa tdah, verguenza"}, {"c": "T8", "t": "Mi sistema para la semana", "m": "Módulo 7 · TDAH en adultos", "p": 10, "u": "Reúne lo que funcionó en las fichas anteriores en un sistema simple.", "q": "Los sistemas se gastan y cambiarlos es normal. Las decisiones sobre medicación corresponden al médico que la indica.", "k": "sistema semanal, agenda, rutina tdah, organizacion"}, {"c": "O1", "t": "El ciclo del TOC", "m": "Módulo 8 · TOC", "p": 3, "u": "Psicoeducación inicial. Muestra por qué el alivio de la compulsión mantiene el problema.", "q": "Muchas personas sienten vergüenza de sus obsesiones; dale tiempo y no pidas detalles que aún no quiere contar.", "k": "toc, obsesiones, compulsiones, ciclo, rituales, tiene que hacerlo"}, {"c": "O2", "t": "Registro de obsesiones y compulsiones", "m": "Módulo 8 · TOC", "p": 4, "u": "Línea de base para ver frecuencia, temas y rituales.", "q": "Si el registro se convierte en un ritual (completarlo \"perfecto\", repetirlo), simplifícalo o suspéndelo.", "k": "registro toc, cuantas veces revisa, revisar, lavarse las manos, lavado, contar"}, {"c": "O3", "t": "Lo que hago para sentirme seguro", "m": "Módulo 8 · TOC", "p": 5, "u": "Amplía el mapa más allá de lavarse o revisar: rituales mentales, evitación y búsqueda de tranquilidad.", "q": "Pedirte que confirmes que \"todo está bien\" también puede ser una compulsión; conversen cómo responderás.", "k": "pide confirmacion, buscar seguridad, reaseguro, revisa muchas veces, evitar contaminarse, en casa ayudan a revisar"}, {"c": "O4", "t": "Pensar no es hacer", "m": "Módulo 8 · TOC", "p": 6, "u": "Para obsesiones que asustan (dañar, contaminar, temas sexuales o religiosos).", "q": "La obsesión se vive como ajena y causa angustia. Si hay intención, plan o deseo real de dañar o dañarse, no uses esta ficha: evalúa el riesgo.", "k": "pensamientos horribles, pensamientos intrusivos, miedo a dañar a alguien, pensamientos prohibidos, culpa por pensar"}, {"c": "O5", "t": "Mi escalera de exposición", "m": "Módulo 8 · TOC", "p": 7, "u": "Jerarquía para la exposición con prevención de respuesta (EPR).", "q": "La EPR requiere formación y supervisión. Los pasos no deben implicar un peligro real ni ir en contra de los valores o la fe del paciente. Con deterioro grave, deriva o trabaja en equipo con psiquiatría.", "k": "exposicion toc, prevencion de respuesta, epr, jerarquia"}, {"c": "O6", "t": "Práctica de exposición, paso a paso", "m": "Módulo 8 · TOC", "p": 8, "u": "Registro de cada práctica. Úsala primero en sesión y después como tarea.", "q": "Si hubo compulsión, no es un fracaso: anótenlo y ajusten el paso.", "k": "practica de exposicion, tarea de exposicion toc"}, {"c": "O7", "t": "Convivir con la duda", "m": "Módulo 8 · TOC", "p": 9, "u": "El TOC pide una certeza que nadie tiene. Esta ficha entrena a tolerar el \"quizás\" en cosas pequeñas antes de llegar a los temas centrales.", "q": "Evita discutir si la duda es verdadera o falsa; ese debate suele alimentar el ciclo.", "k": "duda, certeza, incertidumbre, y si, no tolera la duda, necesita estar seguro"}, {"c": "O8", "t": "Cómo pueden ayudarme en casa", "m": "Módulo 8 · TOC", "p": 10, "u": "Muchas familias participan en los rituales sin darse cuenta: responden, revisan, esperan.", "q": "Los cambios se acuerdan antes y son graduales; retirar la ayuda de golpe o en medio de una crisis suele empeorar el vínculo.", "k": "familia toc, familiares participan en rituales, como ayudar en casa"}, {"c": "D1", "t": "El duelo no tiene un solo camino", "m": "Módulo 9 · Duelo", "p": 3, "u": "Psicoeducación para las primeras sesiones. Alivia a quien cree que \"ya debería estar en otra etapa\".", "q": "Pregunta por ideas de muerte o deseos de reunirse con la persona fallecida. Si el dolor intenso sigue casi todos los días y bloquea la vida, evalúa un duelo prolongado (la CIE-11 pide al menos 6 meses; el DSM-5-TR, 12 en adultos).", "k": "duelo, murio, muerte de, perdida, fallecio, ya deberia estar mejor, etapas del duelo, luto"}, {"c": "D2", "t": "Todo lo que cambió con esta pérdida", "m": "Módulo 9 · Duelo", "p": 4, "u": "Una muerte trae otras pérdidas: rutinas, planes, dinero, un rol, compañía.", "q": "Puede movilizar mucho; elijan una fila por sesión si hace falta y deja tiempo para cerrar con calma.", "k": "cambio todo, perdidas secundarias, viudo, viuda, viudez, que cambio con la perdida"}, {"c": "D3", "t": "Entre extrañar y seguir", "m": "Módulo 9 · Duelo", "p": 5, "u": "Ayuda a ver el movimiento entre conectar con la pérdida y ocuparse de la vida cotidiana.", "q": "Si el paciente está siempre de un solo lado (solo dolor o solo ocupaciones), explóralo sin apurarlo.", "k": "extrañar, extraña, seguir adelante, culpa por reir, vida que sigue"}, {"c": "D4", "t": "Lo que guardo de ti", "m": "Módulo 9 · Duelo", "p": 6, "u": "Trabaja el vínculo que continúa: despedirse no obliga a olvidar.", "q": "Si la relación fue dolorosa o violenta, no busques solo recuerdos buenos; puede haber alivio, enojo y cariño a la vez.", "k": "recuerdos, no olvidar, guardar recuerdos, objetos, vinculo que continua"}, {"c": "D5", "t": "Una carta para decirte", "m": "Módulo 9 · Duelo", "p": 7, "u": "Escritura para decir lo que quedó sin decir. Mejor empezarla en sesión, y que el paciente decida si la lee en voz alta, la guarda o la deja sin terminar.", "q": "No la uses en los primeros días ni con riesgo activo. Si la carta habla de reunirse con la persona, evalúa el riesgo en ese momento.", "k": "carta de despedida, no me despedi, no se despidio, le quedo mucho por decir, pendiente con quien murio"}, {"c": "D6", "t": "Fechas que duelen", "m": "Módulo 9 · Duelo", "p": 8, "u": "Cumpleaños, aniversarios y fiestas suelen reactivar el dolor.", "q": "Pregunta cómo estuvo la fecha anterior y quién va a estar cerca; en los aniversarios puede aumentar el riesgo.", "k": "cumpleaños, aniversario, navidad, fechas, fiestas, dia de la madre"}, {"c": "D7", "t": "Lo que me ayuda y lo que no", "m": "Módulo 9 · Duelo", "p": 9, "u": "Ayuda a pedir apoyo concreto y a poner límites a las frases que hieren.", "q": "Revisa si hay al menos una persona disponible; si no la hay, considera grupos de duelo u otros recursos de la zona.", "k": "nadie me entiende, frases que hieren, pedir apoyo, dicen que sea fuerte"}, {"c": "D8", "t": "Mi plan para los días de ola", "m": "Módulo 9 · Duelo", "p": 10, "u": "Plan para los momentos de dolor más intenso. Complétalo en sesión y pide que lo tenga a mano.", "q": "Si hay ideas de suicidio o deseos de reunirse con la persona fallecida, este plan no basta: evalúa el riesgo, usa un plan de seguridad específico y deriva cuando corresponda.", "k": "dias de ola, dolor intenso duelo, plan duelo, llanto"}, {"c": "V1", "t": "Mi mapa de vínculos", "m": "Módulo 10 · Vínculos y familia", "p": 3, "u": "Panorama de la red actual para terapia individual.", "q": "Si aparece control, miedo o violencia en algún vínculo, deja la ficha y evalúa la seguridad en privado.", "k": "mapa de vinculos, relaciones, con quien cuenta, red, conocer sus vinculos"}, {"c": "V2", "t": "Cuando alguien me importa", "m": "Módulo 10 · Vínculos y familia", "p": 4, "u": "Explora patrones en los vínculos cercanos (buscar, alejarse, complacer, controlar) sin poner etiquetas de \"tipo de apego\".", "q": "Son estrategias que en su momento protegieron; evita que el paciente se vaya con un diagnóstico de sí mismo.", "k": "siempre me pasa lo mismo con las personas, apego, celos, celoso, dependencia emocional, dependiente, miedo al abandono, parejas, ruptura, ex, mi novio me dejo, mi novia me dejo, su pareja lo dejo, su pareja la dejo, me dejo, lo dejo, la dejo, termino la relacion, terminaron, divorcio, separacion, separado, separada, infidelidad, infiel, engaño"}, {"c": "V3", "t": "Lo que aprendí en mi casa", "m": "Módulo 10 · Vínculos y familia", "p": 5, "u": "Explora mensajes y reglas familiares, dichas y no dichas.", "q": "No es un juicio a los padres. Si aparecen recuerdos de maltrato o abuso, ve al ritmo del paciente y no fuerces detalles.", "k": "lo que aprendio en casa, familia de origen, mandatos, infancia, padres exigentes, creencias familiares"}, {"c": "V4", "t": "El lugar que ocupo en mi familia", "m": "Módulo 10 · Vínculos y familia", "p": 6, "u": "Trabaja los roles que se repiten (mediador, fuerte, cuidador, \"el problema\").", "q": "Cambiar de lugar suele mover al resto de la familia; anticipen las reacciones antes de probar algo nuevo.", "k": "en mi familia yo resuelvo todo, rol familiar, mediador, hijo cuidador, oveja negra, cuida a todos"}, {"c": "V5", "t": "Pedir sin reclamar", "m": "Módulo 10 · Vínculos y familia", "p": 7, "u": "Pasa del reclamo general (\"nunca me escuchas\") a un pedido concreto.", "q": "Un pedido puede recibir un \"no\". Si el paciente teme la reacción de la otra persona, evalúa primero si es seguro hacerlo.", "k": "pelea con su pareja, discute con su pareja, reclama, reclamos, pelea, discute, discusiones con la pareja, comunicacion, nunca me escucha, pedir"}, {"c": "V6", "t": "Límites con las personas que quiero", "m": "Módulo 10 · Vínculos y familia", "p": 8, "u": "Límites en la familia, donde la culpa pesa más. Complementa la ficha C6 (Poner límites y decir que no).", "q": "Un límite dice lo que yo haré, no lo que el otro debe hacer. Con violencia o control, un límite puede aumentar el riesgo: prioriza la seguridad y deriva.", "k": "discute con su madre, discute con su mama, pelea con su madre, suegra, madre invasiva, discute con la madre, limites con la familia, culpa con los padres, familia se mete, hijos adultos"}, {"c": "V7", "t": "Una conversación pendiente", "m": "Módulo 10 · Vínculos y familia", "p": 9, "u": "Prepara una conversación difícil con un familiar o alguien cercano, o ayuda a decidir no tenerla.", "q": "No promuevas el contacto ni la confrontación con quien ejerció violencia o abuso; en esos casos el trabajo es otro.", "k": "conversacion pendiente, conversacion dificil, hablar con el padre, no se habla con su hermano, distanciamiento, confrontar"}, {"c": "V8", "t": "Los vínculos que quiero cuidar", "m": "Módulo 10 · Vínculos y familia", "p": 10, "u": "Cierre del módulo: pasa de entender a cuidar con gestos pequeños y constantes.", "q": "Atiende a la reciprocidad; si solo una parte sostiene el vínculo, vuelvan a V1 y conversen qué quiere hacer el paciente.", "k": "cuidar relaciones, amistades, acercarse, retomar contacto, pareja distante"}, {"c": "S1", "t": "Lo que hizo mi cuerpo para protegerme", "m": "Bono · Trauma", "p": 3, "u": "Psicoeducación sobre las respuestas de supervivencia.", "q": "No pidas que cuente lo que pasó; no hace falta para esta ficha. Si el peligro sigue hoy, la prioridad es la seguridad, no la psicoeducación.", "k": "por que no hice nada, congelado, paralizado, culpa del trauma, trauma, respuesta de supervivencia"}, {"c": "S2", "t": "Mi ventana de tolerancia", "m": "Bono · Trauma", "p": 4, "u": "Ayuda a reconocer cuándo el paciente está demasiado activado o demasiado apagado.", "q": "Si durante el encuentro sale de la ventana, no sigas con el tema: vuelve al presente con S3 y cierra con calma.", "k": "ventana de tolerancia, hiperactivacion, disociado, se desconecta, apagado, demasiado activado"}, {"c": "S3", "t": "Volver al aquí y ahora", "m": "Bono · Trauma", "p": 5, "u": "Anclajes para recuerdos que irrumpen o sensación de irrealidad.", "q": "Respirar hondo o cerrar los ojos puede inquietar a algunas personas; ofrece ojos abiertos y elige con el paciente. Si la desconexión es frecuente o prolongada, deriva para una evaluación especializada.", "k": "como si volviera a pasar, flashback, flashbacks, irrealidad, disociacion, volver al presente, recuerdos que irrumpen"}, {"c": "S4", "t": "Lo que me enciende la alarma", "m": "Bono · Trauma", "p": 6, "u": "Mapa de disparadores para anticipar y prepararse, no para evitar todo.", "q": "Si nombrar un disparador lo activa, pausa y usa S3. La evitación total suele achicar la vida; ese trabajo se hace de a poco y con un tratamiento adecuado.", "k": "disparadores trauma, se asusta, sobresalto, alarma, alerta todo el tiempo, hipervigilancia"}, {"c": "S5", "t": "Entonces y ahora", "m": "Bono · Trauma", "p": 7, "u": "Entrena a notar las diferencias entre el recuerdo y el presente cuando algo se parece.", "q": "No pidas detalles de \"entonces\"; basta con el parecido. No la uses si hoy existe un peligro real: en ese caso la alarma tiene razón.", "k": "se parece a lo que paso, diferenciar pasado y presente, entonces y ahora"}, {"c": "S6", "t": "Un lugar donde puedo descansar", "m": "Bono · Trauma", "p": 8, "u": "Recurso de calma con una imagen real o inventada.", "q": "Si la imagen se contamina con recuerdos difíciles, cámbiala o trabaja con un objeto, una música o una actividad.", "k": "lugar seguro, lugar tranquilo, imagen de calma, visualizacion"}, {"c": "S7", "t": "Las noches difíciles", "m": "Bono · Trauma", "p": 9, "u": "Organiza un plan para pesadillas y despertares con susto.", "q": "No pidas escribir el contenido de la pesadilla. Si duerme muy pocas horas durante semanas, usa alcohol o sustancias para dormir, o teme acostarse, considera una evaluación médica o especializada.", "k": "pesadillas, pesadilla, se despierta asustado, noches, miedo a dormir"}, {"c": "S8", "t": "Mi plan de seguridad y apoyo", "m": "Bono · Trauma", "p": 10, "u": "Reúne señales, recursos y personas. Complétalo en sesión y revísalo seguido.", "q": "Con ideas de suicidio, autolesiones o violencia actual, este plan no basta: evalúa el riesgo, usa un protocolo específico y deriva. Si convive con quien lo daña, conversen dónde guardar esta hoja, o si es mejor no llevarla.", "k": "plan de seguridad, apoyo, recursos trauma, a quien llamar"}];const $=i=>document.getElementById(i);
+const N=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const STOP=new Set('a al algo asi como con cuando de del desde dice dicen donde el ella ellos en era es esa ese eso esta este esto estoy fue ha hace hacer hasta hay he la las le les lo los mas me mi mis mucho muchos muy ni no nos o para pero por porque puede puedo que quien se ser si siempre siente siento sin sobre solo son soy su sus tan te tengo tiene toda todas todo todos tu un una uno unos va voy y ya yo paciente persona cada mismo misma'.split(' '));
+const ST=w=>{w=w.replace(/(mente)$/,'');if(w.length>5)w=w.replace(/(aciones|acion|amiento|imiento|andose|iendose|andome|iendome|arse|erse|irse|arme|erme|irme|ando|iendo|adas|ados|idas|idos|ada|ado|ida|ido|aba|ia|ar|er|ir|es|as|os|an|en|a|e|o|s)$/,'');else if(w.length>3)w=w.replace(/(ar|er|ir|es|as|os|a|e|o|s)$/,'');return w.replace(/(ue)/,'o').replace(/(ie)/,'e')};
+const T=s=>N(s).split(' ').filter(w=>w.length>1&&!STOP.has(w)).map(ST).filter(w=>w.length>1);
+D.forEach(f=>{f.kp=f.k.split(',').map(N);f.kt=new Set(f.kp.flatMap(T));f.tt=new Set(T(f.t));f.ut=new Set(T(f.u))});
+const DF={};D.forEach(f=>new Set([...f.kt,...f.tt,...f.ut]).forEach(w=>DF[w]=(DF[w]||0)+1));
+const idf=w=>Math.log(1+88/(DF[w]||1));
+const has=(S,w)=>{if(S.has(w))return 1;if(w.length>4)for(const x of S)if(x.length>4&&(x.startsWith(w)||w.startsWith(x)))return .7;return 0};
+const RK=/suicid|matar(me|se)|quitar(me|se) la vida|no (quiere|quiero) (vivir|seguir viviendo)|(quiere|quiero|queria|ganas de) morir|morirme|morirse|desaparecer|muerte propia|ideas? de muerte|autolesi|se corta|me corto|cortarse|hacer(se|me) dano|se hace dano|se lastima|lastimarse|le pega|me pega|golpe[as]|golpeo|abus[oa]|viol(o|aron|acion|ada|encia)|maltrat|amenaza/;
+function find(q){const n=N(q);if(!n)return[];const m=n.match(/^([a-z])\s?([1-8])$/);if(m){const f=D.find(x=>x.c.toLowerCase()==m[1]+m[2]);return f?[f]:[]}
+ const w=[...new Set(T(q))],pad=' '+n+' ';
+ return D.map(f=>{let s=0;f.kp.forEach(p=>{if(p.length>2&&(pad.includes(' '+p+' ')))s+=4+p.split(' ').length*1.6;else if(n.length>4&&(' '+p+' ').includes(pad))s+=4});
+  w.forEach(x=>{const i=idf(x);s+=i*(1.0*has(f.kt,x)+.9*has(f.tt,x)+.3*has(f.ut,x))});return{f,s}}).filter(x=>x.s>1.6).sort((a,b)=>b.s-a.s).filter((x,i,a)=>x.s>=a[0].s*.34).slice(0,5).map(x=>x.f)}
+const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const card=f=>`<li><span class="cd">${f.c}</span><div><h3>${E(f.t)}</h3><p class="mo">${E(f.m)} · página ${f.p} del PDF</p><p>${E(f.u)}</p>${f.q?`<p class="cu"><b>Cuidado:</b> ${E(f.q)}</p>`:''}</div></li>`;
+const ORD={};
+function show(){const q=$('q').value,n=N(q),risk=RK.test(n),r=risk?[]:find(q);document.querySelectorAll('.md .g button').forEach(b=>b.setAttribute('aria-pressed','false'));
+ $('rk').hidden=!risk;$('lt').textContent=!n||risk?'':r.length?(r.length==1?'Empieza por esta ficha:':'Empieza por la primera. Las otras también pueden servir:'):'No encontramos una ficha para eso. Puede que el Kit no cubra ese tema. Prueba con otras palabras o elige un tema abajo.';
+ $('rs').innerHTML=r.map(card).join('')}
+$('q').addEventListener('input',show);$('cl').onclick=()=>{$('q').value='';show();$('q').focus()};
+document.querySelectorAll('.chs button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;show()});
+const M=[...new Set(D.map(f=>f.m))];$('mg').innerHTML=M.map((m,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${E(m)}</button>`).join('');
+$('mg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('q').value='';show();b.setAttribute('aria-pressed','true');const m=M[b.dataset.i];$('lt').textContent=m+': 8 fichas';$('rs').innerHTML=D.filter(f=>f.m==m).map(card).join('');$('lt').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+window.__find=find;
+</script></body>
+</html>
