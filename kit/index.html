@@ -651,5 +651,11 @@ document.querySelectorAll('a[data-checkout]').forEach(function(a){a.addEventList
 })();
 </script>
 <!-- /XP -->
+<script>
+// Pasa las UTM del anuncio al checkout y a la página principal
+(function(){var q=location.search.slice(1);if(!q)return;
+document.querySelectorAll('a[data-checkout],a[href="../"],a[href^="../#"]').forEach(function(a){
+var p=a.href.split('#');a.href=p[0]+(p[0].indexOf('?')>-1?'&':'?')+q+(p[1]!==undefined?'#'+p[1]:'');});})();
+</script>
 </body>
 </html>
